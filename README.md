@@ -2,8 +2,7 @@
 
 # Mini Crab
 
-Your Claude Code limits in the Mac menu bar, with Clawd typing next to them. By **Carl Chen**.
-
+Your Claude Code limits in the Mac menu bar, with Clawd typing next to them.
 <img src="docs/images/menubar.png" width="420" alt="Clawd at a keyboard beside the 5-hour and weekly bars">
 
 - 5-hour and weekly limits at a glance, with live sessions and history in the panel.
