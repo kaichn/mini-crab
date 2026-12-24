@@ -271,6 +271,7 @@ final class AppModel {
                                          hr - 30: ["web-app": ["opus": 10], "api-server": ["sonnet": 18]],
                                          hr - 50: ["api-server": ["sonnet": 10], "web-app": ["haiku": 0.0001]]],
                                 paths: ["web-app": "~/code/web-app", "api-server": "~/code/api-server", "docs": "~/code/docs"])
+        projects?.usd = [hr - 2: 14.2, hr - 30: 9.6, hr - 50: 11.3]
         // A week of the quota cycle: 5-hour windows that fill up and reset, the weekly share creeping up.
         var h = UsageHistory()
         let cycleStart = at(3 * 86400 + 4 * 3600 - 7 * 86400)

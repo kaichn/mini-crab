@@ -288,6 +288,7 @@ struct DetailsView: View {
                 HStack(alignment: .top, spacing: 26) {
                     stat(p.requests, L.word("request", p.requests))
                     stat(p.sessions, L.word("session", p.sessions))
+                    costStat
                     Spacer(minLength: 0)
                 }
                 let b = p.breakdown
@@ -417,6 +418,19 @@ struct DetailsView: View {
                 .background(Capsule().fill(period == id ? Color.white.opacity(0.12) : .clear))
         }
         .buttonStyle(.plain)
+    }
+
+    /// The period's tokens at API list prices: the last 24 hours, or the 7 days scanned.
+    @ViewBuilder private var costStat: some View {
+        if let p = model.projects {
+            let c = p.cost(sinceHour: period == "day" ? Int(model.now.timeIntervalSince1970 / 3600) - 24 : Int.min)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("≈ " + c.usd.formatted(.currency(code: "USD").precision(.fractionLength(c.usd < 100 ? 2 : 0))))
+                    .font(.system(size: 22, weight: .light)).foregroundStyle(T.textHi).monospacedDigit()
+                Text(L.t(c.complete ? "cost.label" : "cost.partial")).font(.system(size: 10)).foregroundStyle(T.dim)
+            }
+            .help(L.t("cost.tip"))
+        }
     }
 
     private func stat(_ n: Int, _ label: String) -> some View {

@@ -31,6 +31,8 @@ Click the menu bar item and a card drops down.
 - **Alerts** — when a session is **waiting for you** the menu bar label gets a yellow **?** that blinks, the card's title becomes a pulsing *waiting for you* pill and the bubble's rim pulses; when a limit **starts over** (the 5-hour window running out, the week, or a reset Anthropic gives ahead of time) Clawd celebrates and confetti falls over the label and the bubble for a few seconds. Optional notification cards at the top right, with Clawd and his sky and what happened in large. They shrink into the menu bar after the time you pick (3, 6 or 15 seconds, or only on a click): waiting and reset are off by default, the 5-hour pace warning is on. They ignore Focus and are not kept in Notification Center. And **Settings → Menu bar → Alerts** has buttons to preview both.
 - **⋯ menu** — refresh now, settings, floating widget, launch at login, quit. The **pin** puts the widget on the screen.
 
+**API price estimate.** Next to the request and session counts in the details, `≈ $` is what this computer's Claude Code tokens of the period would cost at [Anthropic's API list prices](https://platform.claude.com/docs/en/about-claude/pricing), including cache writes and reads, fast mode and advisor calls. A subscription is not billed like this. The price table is built in ([`ApiPrice.swift`](../Sources/MiniCrabCore/ApiPrice.swift)); a model it does not know is marked *incomplete*.
+
 ## Floating widget
 
 <p align="center">
@@ -190,7 +192,7 @@ Left out on purpose or not done yet (the full comparison is in [docs/PARITY.md](
 - **Self-update** and the **lookup of your location by IP**, for the reasons in [Privacy](#privacy-and-security).
 - Russian and French (the original has them); Portuguese and English are here.
 - **Not yet exercised by hand:** dragging the floating widget and the click that folds the bubble, *Launch at login*, and typing a fixed place in Settings. They are built and checked as far as the screen captures show, but treat them as new.
-- There is no prebuilt download: you build it yourself (see [Install](../README.md#install)).
+- The download is not notarized (no Apple Developer ID), so macOS asks you to allow it once: see [Install](../README.md#install).
 
 ## Troubleshooting
 

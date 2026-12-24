@@ -77,6 +77,12 @@ public struct ProjectUsage: Equatable, Sendable {
     /// unix hour -> project -> model family -> weight. Everything below is a sum over this.
     public var hourly: [Int: [String: [String: Double]]] = [:]
     public var paths: [String: String] = [:]            // project -> folder, for the hover text
+    public var usd: [Int: Double] = [:]                 // unix hour -> estimate at API prices
+    public var unpriced: Set<Int> = []                  // hours with a model the price table does not know
+
+    public func cost(sinceHour: Int = .min) -> (usd: Double, complete: Bool) {
+        (usd.filter { $0.key >= sinceHour }.values.reduce(0, +), !unpriced.contains { $0 >= sinceHour })
+    }
     public init(hourly: [Int: [String: [String: Double]]] = [:], paths: [String: String] = [:]) {
         self.hourly = hourly; self.paths = paths
     }
@@ -173,6 +179,8 @@ public final class ProjectScanner: @unchecked Sendable {
         var dir: String
         var cwd: String?
         var w: [Int: [String: Double]] = [:]      // hour -> model family -> weight
+        var usd: [Int: Double] = [:]
+        var unpriced: Set<Int> = []
     }
     var cache: [String: FileCache] = [:]
     let lock = NSLock()
@@ -257,6 +265,9 @@ public final class ProjectScanner: @unchecked Sendable {
                     var tok = 0.0
                     for (k, mul) in Self.kinds { tok += mul * ((usage[k] as? NSNumber)?.doubleValue ?? 0) }
                     c.w[hour, default: [:]][family, default: 0] += price * tok
+                    let cost = ApiPrice.cost(model: model, usage: usage)
+                    c.usd[hour, default: 0] += cost.usd
+                    if !cost.complete { c.unpriced.insert(hour) }
                 }
                 cache[path] = c
             }
@@ -271,6 +282,8 @@ public final class ProjectScanner: @unchecked Sendable {
             let cwd = cwds[c.dir] ?? c.dir
             let name = Self.projectName(cwd: cwd)
             r.paths[name] = cwd
+            for (h, v) in c.usd where h >= firstHour { r.usd[h, default: 0] += v }
+            r.unpriced.formUnion(c.unpriced.filter { $0 >= firstHour })
             for (h, fs) in c.w where h >= firstHour {
                 for (f, v) in fs { r.hourly[h, default: [:]][name, default: [:]][f, default: 0] += v }
             }

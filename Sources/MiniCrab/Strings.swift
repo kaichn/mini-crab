@@ -41,6 +41,7 @@ enum L {
         "en": [
             "a11y.on": "on", "a11y.off": "off", "a11y.limit5h": "5-hour limit", "a11y.hearts": "Session hearts, %d of 6 halves left", "a11y.bubble": "5-hour limit %@, week %@", "a11y.chart": "Usage chart", "app.title": "CLAUDE USAGE", "week": "WEEK", "fableWeek": "FABLE · WEEK", "sessions": "SESSIONS",
             "none": "none running", "session.one": "session", "session.many": "sessions",
+            "cost.label": "at API prices", "cost.partial": "at API prices, incomplete", "cost.tip": "What this computer's Claude Code tokens would cost at Anthropic's API list prices. An estimate: a subscription is not billed like this.",
             "request.one": "request", "request.many": "requests",
             "working": "working", "waiting": "waiting", "waitingForYou": "waiting for you", "idle": "idle",
             "more": "+%d more", "loading": "loading...", "noData": "no data", "noDataWhy": "no data: %@",
@@ -126,6 +127,7 @@ enum L {
         "pt": [
             "a11y.on": "ligado", "a11y.off": "desligado", "a11y.limit5h": "Limite de 5 horas", "a11y.hearts": "Corações da sessão, %d de 6 metades restantes", "a11y.bubble": "Limite de 5 horas %@, semana %@", "a11y.chart": "Gráfico de uso", "app.title": "USO DO CLAUDE", "week": "SEMANA", "fableWeek": "FABLE · SEMANA", "sessions": "SESSÕES",
             "none": "nenhuma rodando", "session.one": "sessão", "session.many": "sessões",
+            "cost.label": "a preço de API", "cost.partial": "a preço de API, incompleto", "cost.tip": "Quanto os tokens do Claude Code deste computador custariam na tabela de preços da API da Anthropic. É uma estimativa: a assinatura não é cobrada assim.",
             "request.one": "requisição", "request.many": "requisições",
             "working": "trabalhando", "waiting": "esperando", "waitingForYou": "esperando você", "idle": "parada",
             "more": "+%d", "loading": "carregando...", "noData": "sem dados", "noDataWhy": "sem dados: %@",
