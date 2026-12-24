@@ -69,6 +69,7 @@ final class Prefs: @unchecked Sendable {
     var skin: String { didSet { d.set(skin, forKey: "skin") } }
     var barStyle: String { didSet { d.set(barStyle, forKey: "barStyle") } }          // bars, barsNumbers, numbers
     var showClawd: Bool { didSet { d.set(showClawd, forKey: "showClawd") } }
+    var menuBarClawd: Bool { didSet { d.set(menuBarClawd, forKey: "menuBarClawd") } }
     var showSky: Bool { didSet { d.set(showSky, forKey: "showSky") } }
     var vividSky: Bool { didSet { d.set(vividSky, forKey: "vividSky") } }          // opaque sky instead of the original's translucent one
     var reduceMotion: Bool { didSet { d.set(reduceMotion, forKey: "reduceMotion") } }  // Clawd stands still, alerts do not blink
@@ -111,7 +112,7 @@ final class Prefs: @unchecked Sendable {
         skin = d.string(forKey: "skin") ?? "classic"
         barStyle = d.string(forKey: "barStyle") ?? "bars"
         vividSky = b("vividSky", false); reduceMotion = b("reduceMotion", false); barResets = b("barResets", false)
-        showClawd = b("showClawd", true); showSky = b("showSky", true); showSessions = b("showSessions", true)
+        showClawd = b("showClawd", true); menuBarClawd = b("menuBarClawd", true); showSky = b("showSky", true); showSessions = b("showSessions", true)
         showStatus = b("showStatus", true); showAccount = b("showAccount", true); showDetails = b("showDetails", true); showFable = b("showFable", true)
         warnPercent = i("warnPercent", Format.warnPercent); critPercent = i("critPercent", Format.critPercent)
         weatherManual = b("weatherManual", false)

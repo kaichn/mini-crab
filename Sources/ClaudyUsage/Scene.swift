@@ -39,6 +39,12 @@ enum Skins {
     }
 }
 
+/// What the menu bar draws of Clawd. Only this is published, so the label is redrawn only when he looks different.
+struct BarClawd: Equatable {
+    var frame = ClawdFrame()
+    var lift = 0.0            // whole points: anything finer would be a redraw nobody sees
+}
+
 /// Drives Clawd and the sky while the panel is open. Mood changes are fed by the model's polling even when closed.
 @MainActor @Observable
 final class SceneModel {
@@ -49,6 +55,10 @@ final class SceneModel {
     var skin: Skin { skinOverride ?? Skins.current() }
     var size = CGSize(width: 272, height: 56)
     @ObservationIgnored let clawd: Mascot
+    /// The menu bar has its own Clawd: it moves with the panel closed and stays in place.
+    var barClawd = BarClawd()
+    @ObservationIgnored private let barMascot = Mascot(entrance: false)
+    @ObservationIgnored private var barTimer: Timer?
     @ObservationIgnored let skySim: Sky
     @ObservationIgnored var lon: Double?
     @ObservationIgnored var city: String? = UserDefaults.standard.string(forKey: "lastCity")
@@ -98,6 +108,36 @@ final class SceneModel {
         i.sessionPct = model.usage?.session?.percent
         i.sessionReset = model.usage?.session?.reset
         clawd.observe(i)
+        barMascot.observe(i)
+        if Prefs.shared.motionOff { settleBarClawd() }
+    }
+
+    func celebrate() { clawd.celebrate(); barMascot.celebrate() }
+
+    /// Called twice a second by the model: the timer exists only while he is shown and may move.
+    func syncBarClawd() {
+        let animate = Prefs.shared.menuBarClawd && !Prefs.shared.motionOff
+        if animate, barTimer == nil {
+            let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.stepBarClawd(6) } }
+            t.tolerance = 0.05
+            RunLoop.main.add(t, forMode: .common)
+            barTimer = t
+        } else if !animate, barTimer != nil {
+            barTimer?.invalidate(); barTimer = nil
+            settleBarClawd()
+        }
+    }
+
+    /// Reduced motion: run past any move, then show the still pose of the current mood.
+    private func settleBarClawd() { stepBarClawd(80) }
+
+    /// Six ticks per wake keep his moves near the panel's speed at 2 pictures a second: macOS copies the menu bar item
+    /// on every change, and that costs far more than drawing him.
+    private func stepBarClawd(_ ticks: Int) {
+        var o = MascotOut()
+        for _ in 0..<ticks { o = barMascot.step(areaWidth: Mascot.width, mouseLook: nil) }
+        let next = BarClawd(frame: o.frame, lift: o.lift.rounded())
+        if next != barClawd { barClawd = next }
     }
 
     func click() { clawd.click() }

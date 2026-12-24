@@ -181,6 +181,7 @@ struct BarTab: View {
                 }
             }
             SwitchRow(label: L.t("show.resets"), hint: L.t("show.resets.hint"), isOn: $prefs.barResets)
+            SwitchRow(label: L.t("show.barClawd"), isOn: $prefs.menuBarClawd)
         }
         group(L.t("set.show")) {
             SwitchRow(label: L.t("show.clawd"), isOn: $prefs.showClawd)

@@ -56,6 +56,7 @@ final class AppModel {
             if celebrateUntil != nil || previewWaitingUntil != nil || NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeKey }) { now = Date() }
         }
         every(0.5) { [self] in if (alertWaiting || alertCelebrating) && !Prefs.shared.motionOff { alertTick += 1 } }   // still: the pulse stays at its first frame
+        every(0.5) { [self] in scene.syncBarClawd() }
         every(600) { [self] in scene.refreshWeather() }
         // After the Mac wakes up a probe that was running got no answer: ask again instead of waiting for the next tick.
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
@@ -211,7 +212,7 @@ final class AppModel {
     /// A limit started over: Clawd celebrates, the bar and the widget sparkle for a few seconds.
     func celebrate(_ e: ResetEvent, notify: Bool = true) {
         celebrateUntil = Date().addingTimeInterval(8); alertEarly = e.early
-        scene.clawd.celebrate()
+        scene.celebrate()
         guard notify, Prefs.shared.alertsNotifyReset else { return }
         let name = L.t(e.window == .session ? "notify.session" : "notify.week")
         Notifier.post(L.t(e.early ? "alert.resetEarly" : "alert.reset"), name)

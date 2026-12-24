@@ -88,7 +88,7 @@ struct MenuBarLabel: View {
     var body: some View {
         // The bitmap is drawn by an ImageRenderer, outside this view's tracking: touch what it uses, so a change redraws the label.
         let p = Prefs.shared
-        _ = (p.warnPercent, p.critPercent, p.barStyle, p.barResets, MenuBarTone.shared.light)
+        _ = (p.warnPercent, p.critPercent, p.barStyle, p.barResets, MenuBarTone.shared.light, p.menuBarClawd, p.skin, model.scene.barClawd)
         return Image(nsImage: render())
     }
 
@@ -99,7 +99,8 @@ struct MenuBarLabel: View {
         MiniBars(session: model.usage?.session?.percent, week: model.usage?.week?.percent,
                  stale: model.stale, style: Prefs.shared.barStyle,
                  resets: Prefs.shared.barResets ? (resetText(model.usage?.session?.reset, "HH:mm"), resetText(model.usage?.week?.reset, "EEE HH:mm")) : nil,
-                 waiting: model.alertWaiting, celebrating: model.alertCelebrating, tick: model.alertTick, light: MenuBarTone.shared.light)
+                 waiting: model.alertWaiting, celebrating: model.alertCelebrating, tick: model.alertTick, light: MenuBarTone.shared.light,
+                 clawd: Prefs.shared.menuBarClawd ? (model.scene.barClawd, model.scene.skin) : nil)
     }
 
     @MainActor private func render() -> NSImage {
@@ -144,6 +145,7 @@ struct MiniBars: View {
     var celebrating = false      // a limit started over: confetti over the bars
     var tick = 0
     var light = false            // light menu bar: dark ink and deeper greens, the pale ones vanish
+    var clawd: (pose: BarClawd, skin: Skin)?
 
     private var ink: Color { light ? .black : .white }
     private func level(_ pct: Int) -> Color {
@@ -157,6 +159,7 @@ struct MiniBars: View {
 
     var body: some View {
         HStack(spacing: 4) {
+            if let clawd { TinyClawd(pose: clawd.pose, skin: clawd.skin) }
             if waiting {
                 Text("?").font(.system(size: 9, weight: .heavy, design: .rounded)).foregroundStyle(Color.black.opacity(0.85))
                     .frame(width: 13, height: 13).background(Circle().fill(T.warn))
@@ -199,5 +202,33 @@ struct MiniBars: View {
                     .foregroundStyle(ink.opacity(0.6)).fixedSize()
             }
         }
+    }
+}
+
+/// Clawd at one point per pixel, so he stays sharp. His lower two rows are empty while standing, so he sinks by them
+/// and hats get 8 pt above the head.
+struct TinyClawd: View {
+    let pose: BarClawd
+    let skin: Skin
+
+    var body: some View {
+        Canvas { ctx, size in
+            let px = Clawd.pixels(pose.frame, skin: skin)
+            let room = size.height - CGFloat(Clawd.H) + 2
+            // A tall hat leaves less room to hop: he jumps lower rather than losing its tip.
+            let hat = CGFloat(skin.layers.flatMap(\.px).map { -$0[1] }.max() ?? 0)
+            let top = room - min(pose.lift, max(0, room - hat))
+            func fill(_ rects: [PRect], _ color: Color) {
+                var p = Path()
+                for r in rects { p.addRect(CGRect(x: r.x, y: top + r.y, width: r.w, height: r.h)) }
+                ctx.fill(p, with: .color(color))
+            }
+            fill(px.body, Color(hexString: skin.body))
+            fill(px.eyes, Color(hexString: skin.eyes))
+            fill(px.fx, Color(hex: 0x6B7280))
+            fill(px.sand, Color(hex: 0xB8955E))
+            for (i, rects) in px.acc.enumerated() where i < skin.layers.count { fill(rects, Color(hexString: skin.layers[i].color)) }
+        }
+        .frame(width: CGFloat(Clawd.W), height: 18)
     }
 }
