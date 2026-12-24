@@ -14,7 +14,14 @@ Your Claude Code limits in the Mac menu bar, with Clawd typing next to them.
 
 Needs macOS 14+ and Claude Code logged in.
 
-**Download:** get the zip from the [latest release](https://github.com/kaichn/mini-crab/releases/latest), unzip it and move **Mini Crab** to Applications. The app is not notarized, so the first time macOS blocks it: open **System Settings → Privacy & Security** and choose **Open Anyway**.
+**Homebrew:**
+
+```sh
+brew trust --cask kaichn/tap/mini-crab
+brew install --cask kaichn/tap/mini-crab
+```
+
+**Download:** or get the zip from the [latest release](https://github.com/kaichn/mini-crab/releases/latest), unzip it and move **Mini Crab** to Applications. The app is not notarized, so the first time macOS blocks it: open **System Settings → Privacy & Security** and choose **Open Anyway**.
 
 **Or build it** (needs Xcode or its command line tools):
 
