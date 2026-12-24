@@ -14,6 +14,7 @@ Click the menu bar item and a card drops down.
 </p>
 
 - **Menu bar label** — two mini bars, `5h` and `W`, in the colour of their level. In Settings you can switch to bars with numbers, or numbers only.
+- **Clawd in the menu bar** — beside the bars, in your skin. He types while Claude works and waits, sleeps and jumps like in the panel. In Settings → Menu bar: show or hide him, a bigger size, and animation Still, Calm (types in short bursts) or Lively (types all the time). Reduce motion keeps him still.
 - **Big number** — the current session (the 5-hour window), straight from the server. The bar goes green → yellow → red at levels you choose (default 60% and 85%). Under it, *resets in 2h 51m*.
 - **Hearts** — Clawd's health: how much of the session limit is left. Each half heart is about 16.7%.
 - **WEEK** and **FABLE · WEEK** — the weekly limit and the separate weekly Fable limit, each with the time to reset. The Fable row appears only when your plan has one and `/usage` reports it.
@@ -132,7 +133,7 @@ g: #9CA3AF
 | what | source | how often |
 |---|---|---|
 | limits and stats | `claude -p "/usage" --output-format text` | every 60 s; every 20 s at 90% session or weekly usage; after wake |
-| running sessions | `~/.claude/sessions/<pid>.json`, kept by Claude Code itself; only live processes count | every 5 s |
+| running sessions | `~/.claude/sessions/<pid>.json`, kept by Claude Code itself; only live processes count | every 2 s |
 | project, branch, worktree | the `.git` of each session's folder, read directly | with the sessions |
 | account and plan | `claude auth status` | every 10 min |
 | Claude Code version | `claude --version`, and `downloads.claude.ai/claude-code-releases/latest` | hourly |

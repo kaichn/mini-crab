@@ -44,7 +44,7 @@ Mini Crab keeps its own settings and history. Running both shows two menu bar it
 
 ## Battery
 
-Measured on one Mac while Claude was working, share of one CPU core: Clawd off or Still about 0.5%, Calm about 3%, Lively about 14%. Single readings, so expect variation.
+Measured on one Mac while Claude was working, share of one CPU core: Clawd off or Still about 0.5%, Calm about 3%, Lively about 14%. Single readings from an earlier build with a smaller Clawd, so treat them as a guide.
 
 ## Privacy
 

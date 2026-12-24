@@ -70,7 +70,8 @@ struct PanelView: View {
         VStack(alignment: .leading, spacing: 4) {
             HeroView(scene: model.scene, model: model)
                 .help(prefs.showSky ? model.skyTip : "")
-                .background(WindowVisibility { if $0 { model.scene.start(); model.refreshIfOld() } else { model.scene.stop() } })
+                .background { if !DevFlags.offscreen {   // ImageRenderer draws an AppKit view as a "prohibited" sign
+                    WindowVisibility { if $0 { model.scene.start(); model.refreshIfOld() } else { model.scene.stop() } } } }
             ProgressBar(percent: model.usage?.session?.percent, height: 7, color: model.usage?.session.map { T.level($0.percent) } ?? T.ok)
         }
     }
