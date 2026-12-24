@@ -10,6 +10,22 @@ Your Claude Code limits in the Mac menu bar, with Clawd typing next to them.
 - Notification cards with Clawd and the live sky when a session waits for you or a limit resets.
 - An estimate of what your tokens would cost at API prices.
 
+## Screenshots
+
+Made-up demo data.
+
+<p>
+  <img src="docs/images/panel-details.png" width="300" alt="The panel: limits, sessions, history, API price estimate">
+  <img src="docs/images/panel-week.png" width="300" alt="The panel showing the last 7 days">
+  <img src="docs/images/panel-collapsed.png" width="300" alt="The compact panel">
+</p>
+
+## App icons
+
+Eight to choose from in **Settings → Look**.
+
+<img src="docs/images/icons.png" width="520" alt="Eight app icons: Classic, Music, Party, Holidays, Cool, Royal, Sleepy and Code">
+
 ## Install
 
 Needs macOS 14+ and Claude Code logged in.

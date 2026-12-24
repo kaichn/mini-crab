@@ -39,8 +39,8 @@ struct IconView: View {
             var face = ClawdFrame()
             face.eyes = style.eyes
             let px = Clawd.pixels(face, skin: skin ?? .classic), typing = Clawd.pixels(Clawd.typing(0))
-            let u = w * 0.66 / 18                                   // one pixel
             let top = style.terminal ? -6 : skin == nil ? -3 : min(0, px.acc.joined().map(\.y).min() ?? 0)
+            let u = min(w * 0.66 / 18, w * 0.72 / (14 - top))       // one pixel; smaller under a tall hat
             let ox = (w - 18 * u) / 2, oy = (w - (14 - top) * u) / 2 - top * u     // hat to keyboard, centred
             func f(_ r: [PRect], _ c: Color, down: Double = 0) {
                 var p = Path()
