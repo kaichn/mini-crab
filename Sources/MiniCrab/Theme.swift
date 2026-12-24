@@ -71,3 +71,6 @@ struct ThemePattern: View {
         }
     }
 }
+
+/// An estimate in dollars: "≈ $14.20", without cents from $100 on.
+func money(_ usd: Double) -> String { "≈ $" + usd.formatted(.number.precision(.fractionLength(usd < 100 ? 2 : 0))) }

@@ -11,7 +11,6 @@ Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the en
 - The download is signed with a Developer ID and notarized by Apple: it opens without **Open Anyway**.
 ### Added
 - Hover the limits chart to see the running API cost up to that time.
-- Counts and prices in pixel digits.
 - Desktop and Notification Center widgets (small and medium) with Clawd, the 5-hour number and both bars.
 
 ## [1.0.0] - 2026-12-24

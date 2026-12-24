@@ -206,7 +206,8 @@ struct HistoryChart: View {
                 Text(hoverText(hx)).font(.system(size: 10)).foregroundStyle(T.muted).lineLimit(1).truncationMode(.tail)
                 Spacer(minLength: 0)
                 if let p = model.projects {          // what the tokens cost at API prices from the chart's start to here
-                    PixelText(text: PixelText.dollars(p.cost(sinceHour: range.t0 / 60, through: minute(at: hx) / 60).usd), unit: 1.4)
+                    Text(money(p.cost(sinceHour: range.t0 / 60, through: minute(at: hx) / 60).usd))
+                        .font(.system(size: 11, weight: .semibold)).foregroundStyle(T.textHi).monospacedDigit()
                 }
             }
         } else {
