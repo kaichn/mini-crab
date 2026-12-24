@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import MiniCrabCore
 
 @MainActor @Observable
@@ -57,6 +58,7 @@ final class AppModel {
         }
         every(0.5) { [self] in if (alertWaiting || alertCelebrating) && !Prefs.shared.motionOff { alertTick += 1 } }   // still: the pulse stays at its first frame
         every(0.5) { [self] in scene.syncBarClawd() }
+        every(5) { [self] in publishWidget() }
         every(600) { [self] in scene.refreshWeather() }
         // After the Mac wakes up a probe that was running got no answer: ask again instead of waiting for the next tick.
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
@@ -192,6 +194,14 @@ final class AppModel {
         return sessions.contains(where: \.waiting) || (previewWaitingUntil.map { $0 > now } ?? false)
     }
     var alertCelebrating: Bool { Prefs.shared.alertsAnimate && !Prefs.shared.motionOff && (celebrateUntil.map { $0 > now } ?? false) }
+
+    /// Hands the widget what it shows, and asks for a redraw only when that changed.
+    private func publishWidget() {
+        guard persist, !DevFlags.demo else { return }
+        var d = WidgetData(usage: usage, busy: sessions.filter(\.busy).count, waiting: sessions.filter(\.waiting).count, skin: Skins.current())
+        d.status = d.waiting > 0 ? "? " + L.t("waitingForYou") : d.busy > 0 ? "\(d.busy) " + L.t("widget.working") : L.t("widget.idle")
+        if d.save() { WidgetCenter.shared.reloadAllTimelines() }
+    }
 
     /// Sessions changed: a newly waiting one is worth a notification (if asked for).
     private func sessionsChanged() {

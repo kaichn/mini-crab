@@ -23,6 +23,27 @@ cp LICENSE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
 # SwiftPM resources (skins): Bundle.module looks for this next to the executable or in Resources.
 cp -R "$OUT/MiniCrab_MiniCrab.bundle" "$APP/Contents/Resources/"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# The widget: an app extension, sandboxed as macOS requires.
+EXT="$APP/Contents/PlugIns/MiniCrabWidget.appex"
+mkdir -p "$EXT/Contents/MacOS"
+cp "$OUT/MiniCrabWidget" "$EXT/Contents/MacOS/MiniCrabWidget"
+cat > "$EXT/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>io.github.kaichn.minicrab.widget</string>
+  <key>CFBundleName</key><string>MiniCrabWidget</string>
+  <key>CFBundleDisplayName</key><string>Mini Crab</string>
+  <key>CFBundleExecutable</key><string>MiniCrabWidget</string>
+  <key>CFBundlePackageType</key><string>XPC!</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>MacOSX</string></array>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSExtension</key><dict><key>NSExtensionPointIdentifier</key><string>com.apple.widgetkit-extension</string></dict>
+</dict></plist>
+PLIST
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -42,5 +63,6 @@ PLIST
 # A stable identity lets macOS remember permissions across rebuilds; an ad-hoc signature changes with every build.
 # SIGN_ID=- forces ad-hoc (package.sh does: a certificate would put its owner's name into the download).
 SIGN_ID=${SIGN_ID:-$(security find-identity -v -p codesigning | awk '/"Apple Development:/ {print $2; exit}')}
+codesign --force -s "${SIGN_ID:--}" --entitlements Resources/widget.entitlements "$EXT"
 codesign --force -s "${SIGN_ID:--}" "$APP"
 echo "built $APP"

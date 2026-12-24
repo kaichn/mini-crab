@@ -33,6 +33,10 @@ Click the menu bar item and a card drops down.
 
 **API price estimate.** Next to the request and session counts in the details, `≈ $` is what this computer's Claude Code tokens of the period would cost at [Anthropic's API list prices](https://platform.claude.com/docs/en/about-claude/pricing), including cache writes and reads, fast mode and advisor calls. A subscription is not billed like this. The price table is built in ([`ApiPrice.swift`](../Sources/MiniCrabCore/ApiPrice.swift)); a model it does not know is marked *incomplete*.
 
+## Desktop widgets
+
+Right-click the desktop → **Edit Widgets** → **Mini Crab**, small or medium. It shows Clawd in your skin, the 5-hour number, both bars and, on the medium one, whether a session waits. Widgets cannot animate, and it updates when the app has something new while Mini Crab is running. The app writes `~/Library/Application Support/MiniCrab/widget.json`; the sandboxed widget can only read that folder.
+
 ## Floating widget
 
 <p align="center">
