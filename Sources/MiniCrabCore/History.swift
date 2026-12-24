@@ -62,7 +62,7 @@ public struct UsageHistory: Equatable, Sendable {
     }
 
     public static var fileURL: URL {
-        let dir = URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support/Scuttlebar")
+        let dir = URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support/MiniCrab")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("usage-history.json")
     }

@@ -1,5 +1,5 @@
 import XCTest
-@testable import ScuttlebarCore
+@testable import MiniCrabCore
 
 final class ClaudeSettingsTests: XCTestCase {
     let sample = """
@@ -49,7 +49,7 @@ final class ClaudeSettingsTests: XCTestCase {
     }
 
     func testInvalidJSONIsReportedAndNeverWritten() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scuttlebar-cc-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("minicrab-cc-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let f = ClaudeSettingsFile(url: dir.appendingPathComponent("settings.json"))
@@ -60,7 +60,7 @@ final class ClaudeSettingsTests: XCTestCase {
     }
 
     func testApplyWritesOnlyTheKeyAndKeepsABackup() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scuttlebar-cc-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("minicrab-cc-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let f = ClaudeSettingsFile(url: dir.appendingPathComponent("settings.json"))
@@ -83,7 +83,7 @@ final class ClaudeSettingsTests: XCTestCase {
 
 final class ClaudePresetTests: XCTestCase {
     func testCaptureAndRestoreIncludingAbsentKeys() throws {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("scuttlebar-pre-\(UUID().uuidString)")
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("minicrab-pre-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
         let f = ClaudeSettingsFile(url: dir.appendingPathComponent("settings.json"))
@@ -102,7 +102,7 @@ final class ClaudePresetTests: XCTestCase {
     }
 
     func testPresetFileHasThreeSlots() throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("scuttlebar-presets-\(UUID().uuidString).json")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("minicrab-presets-\(UUID().uuidString).json")
         defer { try? FileManager.default.removeItem(at: url) }
         XCTAssertEqual(ClaudePresets.load(from: url).count, 3)
         var list = ClaudePresets.load(from: url)

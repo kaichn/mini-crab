@@ -1,5 +1,5 @@
 import SwiftUI
-import ScuttlebarCore
+import MiniCrabCore
 
 /// The 5-hour percentage (green, filled) and the weekly one (blue) over time.
 /// - `.day`: the last 24 hours (zoomed to what exists while the history is young, at least 6 hours).

@@ -2,10 +2,10 @@ import SwiftUI
 import AppKit
 import ImageIO
 import UniformTypeIdentifiers
-import ScuttlebarCore
+import MiniCrabCore
 
 // Pictures for the README, made by the app itself: animated GIFs of Clawd, a GIF of the floating widget (the real
-// window, captured), and the repository's cover image. Run with SCUTTLEBAR_DEMO=1 so only made-up data reaches them.
+// window, captured), and the repository's cover image. Run with MINICRAB_DEMO=1 so only made-up data reaches them.
 
 enum GifWriter {
     /// frames: image and how long it stays (seconds).
@@ -239,7 +239,7 @@ struct BannerView: View {
                 f(px.body, Color(hex: 0xD77757)); f(px.eyes, Color(hex: 0x141416))
             }
             VStack(alignment: .leading, spacing: 14) {
-                Text("Scuttlebar").font(.system(size: 92, weight: .light)).foregroundStyle(Color(hex: 0xF4F4F5))
+                Text("Mini Crab").font(.system(size: 92, weight: .light)).foregroundStyle(Color(hex: 0xF4F4F5))
                 Text("Your Claude plan limits in the Mac menu bar").font(.system(size: 34)).foregroundStyle(Color(hex: 0xB4B4BC))
                 HStack(spacing: 12) {
                     ForEach(["5h · week · Fable", "sessions by project", "Liquid Glass widget"], id: \.self) { t in

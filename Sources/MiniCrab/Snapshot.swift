@@ -1,21 +1,21 @@
 import SwiftUI
 import AppKit
-import ScuttlebarCore
+import MiniCrabCore
 
 /// Dev aid: renders the views offscreen, so the look can be checked without screen-recording permission.
 @MainActor
 enum Snapshot {
     static func schedule(dir: String) {
         let env = ProcessInfo.processInfo.environment
-        if env["SCUTTLEBAR_DETAILS"] != nil { UserDefaults.standard.set(true, forKey: "detailsOpen") }
-        if let per = env["SCUTTLEBAR_PERIOD"] { UserDefaults.standard.set(per, forKey: "period") }
+        if env["MINICRAB_DETAILS"] != nil { UserDefaults.standard.set(true, forKey: "detailsOpen") }
+        if let per = env["MINICRAB_PERIOD"] { UserDefaults.standard.set(per, forKey: "period") }
         let model = AppModel()
         model.persist = false
         model.refreshProjects(force: true)
-        if env["SCUTTLEBAR_FAKE_HISTORY"] != nil {          // a believable week, in memory only
+        if env["MINICRAB_FAKE_HISTORY"] != nil {          // a believable week, in memory only
             var h = UsageHistory()
             let now = Date()
-            let span = Int((Double(env["SCUTTLEBAR_FAKE_HISTORY"] ?? "") ?? 168) * 60)
+            let span = Int((Double(env["MINICRAB_FAKE_HISTORY"] ?? "") ?? 168) * 60)
             for m in stride(from: span, through: 0, by: -5) {
                 let t = now.addingTimeInterval(-Double(m) * 60)
                 let hr = Double(m) / 60
@@ -27,12 +27,12 @@ enum Snapshot {
             model.history = h
         }
         if let sk = skinFromEnv() { model.scene.skinOverride = sk }
-        if let la = ProcessInfo.processInfo.environment["SCUTTLEBAR_LAT"].flatMap(Double.init),
-           let lo = ProcessInfo.processInfo.environment["SCUTTLEBAR_LON"].flatMap(Double.init) {
+        if let la = ProcessInfo.processInfo.environment["MINICRAB_LAT"].flatMap(Double.init),
+           let lo = ProcessInfo.processInfo.environment["MINICRAB_LON"].flatMap(Double.init) {
             model.scene.skySim.lat = la; model.scene.lon = lo; model.scene.refreshWeather(force: true)
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
-            model.scene.warmup(Int(ProcessInfo.processInfo.environment["SCUTTLEBAR_TICKS"] ?? "") ?? 60)
+            model.scene.warmup(Int(ProcessInfo.processInfo.environment["MINICRAB_TICKS"] ?? "") ?? 60)
             write(PanelView(model: model).environment(\.colorScheme, .dark), "\(dir)/panel.png")
             write(MenuBarLabel.content(model)
                 .padding(8).background(Color(white: 0.15)), "\(dir)/bar.png")
@@ -78,7 +78,7 @@ enum Snapshot {
     /// `--settings DIR`: every tab of the settings window as a PNG.
     static func settings(dir: String) {
         let model = AppModel(); model.persist = false
-        if let l = ProcessInfo.processInfo.environment["SCUTTLEBAR_LANG"] { Prefs.shared.language = l }
+        if let l = ProcessInfo.processInfo.environment["MINICRAB_LANG"] { Prefs.shared.language = l }
         for tab in ["look", "bar", "system", "claude"] {
             write(SettingsView(model: model, tab: tab, scrolls: false), "\(dir)/settings-\(tab).png")
         }
@@ -87,7 +87,7 @@ enum Snapshot {
         exit(0)
     }
 
-    /// `--readme DIR` (with SCUTTLEBAR_DEMO=1): the pictures of the README: the panel, every settings tab, Clawd in a few situations.
+    /// `--readme DIR` (with MINICRAB_DEMO=1): the pictures of the README: the panel, every settings tab, Clawd in a few situations.
     static func readme(dir: String) {
         DevFlags.offscreen = true
         let model = AppModel()
@@ -150,9 +150,9 @@ enum Snapshot {
         exit(0)
     }
 
-    /// SCUTTLEBAR_SKIN=<id> previews a skin (built in or from the user folder) without touching the saved choice.
+    /// MINICRAB_SKIN=<id> previews a skin (built in or from the user folder) without touching the saved choice.
     private static func skinFromEnv() -> Skin? {
-        guard let id = ProcessInfo.processInfo.environment["SCUTTLEBAR_SKIN"]?.lowercased() else { return nil }
+        guard let id = ProcessInfo.processInfo.environment["MINICRAB_SKIN"]?.lowercased() else { return nil }
         return Skins.all().first { $0.id == id }
     }
 
@@ -166,27 +166,46 @@ enum Snapshot {
 }
 
 
-/// The app icon: Clawd on the panel's dark card, with a few stars.
+/// The app icon: an original mini crab on a deep-sea card. Not Clawd: the app's face is its own.
 struct IconView: View {
+    // o shell, d shadow, w eye white, k pupil and mouth
+    static let art = [
+        "..oo............oo..",
+        ".oo..............oo.",
+        ".ooo.o........o.ooo.",
+        ".ooooo........ooooo.",
+        "..ooo..ww..ww..ooo..",
+        "...oo..wk..kw..oo...",
+        "....oo..d..d..oo....",
+        ".....oooooooooo.....",
+        "....oooooooooooo....",
+        "...ooooooooooooooo..",
+        "...oooookooookoooo..",
+        "....oooookkkkoooo...",
+        ".....dddddddddd.....",
+        "...dd.d.d..d.d.dd...",
+        "..d...d......d...d..",
+    ]
+
     var body: some View {
         Canvas { ctx, size in
             let w = size.width
-            let card = Path(roundedRect: CGRect(x: w * 0.06, y: w * 0.06, width: w * 0.88, height: w * 0.88), cornerRadius: w * 0.2)
-            ctx.fill(card, with: .linearGradient(Gradient(colors: [Color(hex: 0x2B2B33), Color(hex: 0x141416)]),
+            let card = Path(roundedRect: CGRect(x: w * 0.098, y: w * 0.098, width: w * 0.804, height: w * 0.804), cornerRadius: w * 0.18)
+            ctx.fill(card, with: .linearGradient(Gradient(colors: [Color(hex: 0x2A7DA8), Color(hex: 0x0E2F4F)]),
                                                  startPoint: .zero, endPoint: CGPoint(x: 0, y: w)))
-            for (x, y, r) in [(0.22, 0.24, 0.012), (0.78, 0.2, 0.016), (0.68, 0.34, 0.01), (0.3, 0.38, 0.01), (0.86, 0.46, 0.012)] {
-                ctx.fill(Path(ellipseIn: CGRect(x: w * x, y: w * y, width: w * r * 2, height: w * r * 2)), with: .color(.white.opacity(0.7)))
+            ctx.drawLayer { l in
+                l.clip(to: card)
+                l.fill(Path(CGRect(x: 0, y: w * 0.73, width: w, height: w * 0.27)), with: .color(Color(hex: 0xE8C48A)))
+                let u = (w * 0.68 / 20).rounded()
+                let ox = ((w - 20 * u) / 2).rounded(), oy = (w * 0.76 - CGFloat(Self.art.count) * u).rounded()
+                let colors: [Character: UInt32] = ["o": 0xFF6F59, "d": 0xC9402F, "w": 0xFFFFFF, "k": 0x1B1B22]
+                for (y, row) in Self.art.enumerated() {
+                    for (x, c) in row.enumerated() {
+                        guard let hex = colors[c] else { continue }
+                        l.fill(Path(CGRect(x: ox + CGFloat(x) * u, y: oy + CGFloat(y) * u, width: u, height: u)), with: .color(Color(hex: hex)))
+                    }
+                }
             }
-            let px = Clawd.pixels(ClawdFrame())
-            let u = w * 0.66 / 18                       // one pixel
-            let ox = (w - 18 * u) / 2, oy = w * 0.5 - 6 * u * 1.1
-            func f(_ r: [PRect], _ c: Color) {
-                var p = Path()
-                for q in r { p.addRect(CGRect(x: ox + q.x * u, y: oy + q.y * u * 1.1, width: q.w * u, height: q.h * u * 1.1)) }
-                ctx.fill(p, with: .color(c))
-            }
-            f(px.body, Color(hex: 0xD77757)); f(px.eyes, Color(hex: 0x141416))
-            ctx.fill(Path(CGRect(x: w * 0.2, y: oy + 10 * u * 1.1 + u * 0.4, width: w * 0.6, height: u * 0.5)), with: .color(Color(hex: 0xB8955E).opacity(0.5)))
         }
     }
 }

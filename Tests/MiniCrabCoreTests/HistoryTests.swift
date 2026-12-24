@@ -1,5 +1,5 @@
 import XCTest
-@testable import ScuttlebarCore
+@testable import MiniCrabCore
 
 final class HistoryTests: XCTestCase {
     func testSamplingDedupeTrimAndLookup() {
@@ -38,7 +38,7 @@ final class HistoryTests: XCTestCase {
 
     func testScanCountsEachReplyOnceAndReadsOnlyNewLines() throws {
         let fm = FileManager.default
-        let root = fm.temporaryDirectory.appendingPathComponent("scuttlebar-proj-\(UUID().uuidString)")
+        let root = fm.temporaryDirectory.appendingPathComponent("minicrab-proj-\(UUID().uuidString)")
         defer { try? fm.removeItem(at: root) }
         let dir = root.appendingPathComponent("-Users-me-code-app")
         try fm.createDirectory(at: dir, withIntermediateDirectories: true)

@@ -1,9 +1,9 @@
 import SwiftUI
-import ScuttlebarCore
+import MiniCrabCore
 import AppKit
 
 // Everything the user can choose, in one observable object. Views read it while drawing, so a change shows at once.
-// Stored in UserDefaults (domain io.github.kaichn.scuttlebar): `defaults read io.github.kaichn.scuttlebar`.
+// Stored in UserDefaults (domain io.github.kaichn.minicrab): `defaults read io.github.kaichn.minicrab`.
 
 struct Palette {
     var bg, code, card, textHi, text2, muted, dim, faint, off, accent: Color
@@ -141,21 +141,21 @@ final class Prefs: @unchecked Sendable {
 
 enum AppInfo {
     /// From the bundle (scripts/bundle.sh writes the VERSION file into it); "dev" when run unbundled.
-    static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ProcessInfo.processInfo.environment["SCUTTLEBAR_VERSION"] ?? "dev"
+    static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ProcessInfo.processInfo.environment["MINICRAB_VERSION"] ?? "dev"
 }
 
 /// Switches for the dev tools (snapshots): never set in the real app.
 enum DevFlags {
     /// Offscreen renders cannot draw AppKit-backed controls (a Menu shows as a "prohibited" sign); views draw a plain stand-in.
     nonisolated(unsafe) static var offscreen = false
-    static var demo: Bool { ProcessInfo.processInfo.environment["SCUTTLEBAR_DEMO"] != nil }
+    static var demo: Bool { ProcessInfo.processInfo.environment["MINICRAB_DEMO"] != nil }
 }
 
 
-/// SCUTTLEBAR_REDACT: real numbers, but no names of yours: projects, branches, sessions and the e-mail are replaced by
+/// MINICRAB_REDACT: real numbers, but no names of yours: projects, branches, sessions and the e-mail are replaced by
 /// stable stand-ins. For screenshots made from real use.
 enum Redact {
-    static let on = ProcessInfo.processInfo.environment["SCUTTLEBAR_REDACT"] != nil
+    static let on = ProcessInfo.processInfo.environment["MINICRAB_REDACT"] != nil
     nonisolated(unsafe) private static var seen: [String: String] = [:]
 
     static func name(_ s: String, _ kind: String) -> String {

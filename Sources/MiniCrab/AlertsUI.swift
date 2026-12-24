@@ -1,6 +1,6 @@
 import SwiftUI
 import UserNotifications
-import ScuttlebarCore
+import MiniCrabCore
 
 // What the app does to get your attention: a session that waits for you, a limit that starts over.
 // The state lives in AppModel (alertWaiting, alertCelebrating, alertTick); these are the pieces that draw it.

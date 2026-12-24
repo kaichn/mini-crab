@@ -85,21 +85,21 @@ How accessories behave (so you are not surprised):
 
 ```
 # 1. put the file in your skins folder (the same name as a built-in one replaces it)
-mkdir -p ~/Library/Application\ Support/Scuttlebar/skins
-cp my-skin.txt ~/Library/Application\ Support/Scuttlebar/skins/
+mkdir -p ~/Library/Application\ Support/MiniCrab/skins
+cp my-skin.txt ~/Library/Application\ Support/MiniCrab/skins/
 
 # 2. preview in 8 situations (day, rain, sleeping, dead, ...) without installing anything
-S=$HOME/Library/Caches/scuttlebar-build
-SCUTTLEBAR_SKIN=my-skin $S/debug/Scuttlebar --scenes /some/folder      # writes /some/folder/sheet.png
+S=$HOME/Library/Caches/minicrab-build
+MINICRAB_SKIN=my-skin $S/debug/MiniCrab --scenes /some/folder      # writes /some/folder/sheet.png
 
 # 3. use it: pick its card in Settings → Look (the panel picks it up the next time it opens)
 # or: Settings → Look → Clawd's skin (cards with a live preview; "Your own" opens the folder)
-defaults write io.github.kaichn.scuttlebar skin my-skin
-defaults delete io.github.kaichn.scuttlebar skin                         # back to classic
+defaults write io.github.kaichn.minicrab skin my-skin
+defaults delete io.github.kaichn.minicrab skin                         # back to classic
 ```
 
-To preview a skin that is still in your project folder, add `SCUTTLEBAR_SKINS_DIR=$PWD/docs/examples`.
-Built-in skins live in `Sources/Scuttlebar/skins` and ship inside the app (`scripts/bundle.sh` copies them).
+To preview a skin that is still in your project folder, add `MINICRAB_SKINS_DIR=$PWD/docs/examples`.
+Built-in skins live in `Sources/MiniCrab/skins` and ship inside the app (`scripts/bundle.sh` copies them).
 
 ### Tips for good skins
 
@@ -111,7 +111,7 @@ Built-in skins live in `Sources/Scuttlebar/skins` and ship inside the app (`scri
 
 ## 3. Animations (a few lines of Swift)
 
-One-shot animations are lists of frames in `Clawd.seqs` (`Sources/ScuttlebarCore/Clawd.swift`). A frame lasts 60 ms.
+One-shot animations are lists of frames in `Clawd.seqs` (`Sources/MiniCrabCore/Clawd.swift`). A frame lasts 60 ms.
 `F(pose, count, off:, x:, poof:, shadow:)` makes `count` identical frames.
 
 **Poses**: a name (`default`, `arms-up`, `look-left`, `look-right`) or `"eyes/arms/feet"`:
@@ -160,7 +160,7 @@ private let sunRects = rows(["..###..", ".#####.", "#######", "#######", "######
 ```
 
 To add a new thing (a star shape, a bird, a kite on windy days) draw it like that, give it a position in `Sky.step`
-(`Sources/ScuttlebarCore/Sky.swift`, produces the numbers) and draw it in `SceneCanvas` (`Scene.swift`).
+(`Sources/MiniCrabCore/Sky.swift`, produces the numbers) and draw it in `SceneCanvas` (`Scene.swift`).
 The sky logic never draws; the view never decides. Keep it that way so the logic stays testable.
 
 ## Other creatures

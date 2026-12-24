@@ -1,8 +1,8 @@
 import SwiftUI
 import CoreLocation
-import ScuttlebarCore
+import MiniCrabCore
 
-/// Skins: built in ones ship in the bundle, your own go to ~/Library/Application Support/Scuttlebar/skins
+/// Skins: built in ones ship in the bundle, your own go to ~/Library/Application Support/MiniCrab/skins
 /// (the same name replaces a built in one).
 enum Skins {
     nonisolated(unsafe) private static var cache: [Skin]?
@@ -21,9 +21,9 @@ enum Skins {
         var byId: [String: Skin] = ["classic": .classic]
         var dirs: [URL] = []
         if let b = Bundle.module.url(forResource: "skins", withExtension: nil) { dirs.append(b) }
-        dirs.append(URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support/Scuttlebar/skins"))
-        // Dev aid: preview skins from any folder, e.g. SCUTTLEBAR_SKINS_DIR=docs/examples.
-        if let d = ProcessInfo.processInfo.environment["SCUTTLEBAR_SKINS_DIR"] { dirs.append(URL(fileURLWithPath: d)) }
+        dirs.append(URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support/MiniCrab/skins"))
+        // Dev aid: preview skins from any folder, e.g. MINICRAB_SKINS_DIR=docs/examples.
+        if let d = ProcessInfo.processInfo.environment["MINICRAB_SKINS_DIR"] { dirs.append(URL(fileURLWithPath: d)) }
         for d in dirs {
             for f in ((try? FileManager.default.contentsOfDirectory(at: d, includingPropertiesForKeys: nil)) ?? [])
             where f.pathExtension == "txt" {

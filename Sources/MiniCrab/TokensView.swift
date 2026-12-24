@@ -1,5 +1,5 @@
 import SwiftUI
-import ScuttlebarCore
+import MiniCrabCore
 
 /// "Token stats": tokens per day by model from Claude Code's own stats cache, like /stats → Models.
 /// A window of its own: the chart wants more room than the panel has.

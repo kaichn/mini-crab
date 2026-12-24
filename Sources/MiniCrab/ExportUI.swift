@@ -1,5 +1,5 @@
 import AppKit
-import ScuttlebarCore
+import MiniCrabCore
 
 /// "Export history…": the user picks a folder, two CSV files go in it, and Finder shows them. Nothing leaves the Mac.
 enum Exporter {
@@ -14,7 +14,7 @@ enum Exporter {
         Task.detached {
             // The project weights are only read when the details are open: if not loaded, read them now.
             let projects = known ?? ProjectScanner().scan(root: Sessions.configDir + "/projects", since: Date().addingTimeInterval(-7 * 86400))
-            let files = [("scuttlebar-limits.csv", Export.limits(history)), ("scuttlebar-projects.csv", Export.projects(projects))]
+            let files = [("minicrab-limits.csv", Export.limits(history)), ("minicrab-projects.csv", Export.projects(projects))]
             var written: [URL] = []
             for (name, text) in files {
                 let url = dir.appendingPathComponent(name)

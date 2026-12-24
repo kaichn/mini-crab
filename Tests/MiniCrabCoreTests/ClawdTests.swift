@@ -1,5 +1,5 @@
 import XCTest
-@testable import ScuttlebarCore
+@testable import MiniCrabCore
 
 final class ClawdTests: XCTestCase {
     func testDefaultFrameShape() {

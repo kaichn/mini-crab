@@ -1,5 +1,5 @@
 import SwiftUI
-import ScuttlebarCore
+import MiniCrabCore
 
 // The small controls of the settings window. Drawn by hand, not AppKit's, so they follow the theme
 // and look the same everywhere.

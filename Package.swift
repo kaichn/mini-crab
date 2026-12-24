@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "Scuttlebar",
+    name: "MiniCrab",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "ScuttlebarCore"),
-        .executableTarget(name: "Scuttlebar", dependencies: ["ScuttlebarCore"], resources: [.copy("skins")]),
-        .testTarget(name: "ScuttlebarCoreTests", dependencies: ["ScuttlebarCore"]),
+        .target(name: "MiniCrabCore"),
+        .executableTarget(name: "MiniCrab", dependencies: ["MiniCrabCore"], resources: [.copy("skins")]),
+        .testTarget(name: "MiniCrabCoreTests", dependencies: ["MiniCrabCore"]),
     ]
 )

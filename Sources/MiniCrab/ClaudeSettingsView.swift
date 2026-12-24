@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import ScuttlebarCore
+import MiniCrabCore
 
 /// The "Claude Code" tab: a picked set of ~/.claude/settings.json keys that are easy to miss.
 /// toggle: yes/no with its default when the key is absent; choice: chips ("" removes the key, and a value in the file
