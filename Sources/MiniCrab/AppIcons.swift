@@ -7,6 +7,7 @@ struct IconStyle: Identifiable {
     let id: String
     let eyes: String
     var skin: String? = nil          // nil: the menu bar as a hat
+    var terminal = false             // a terminal window as a hat, and green keys
     var body: UInt32 = 0xD77757
     let card: (UInt32, UInt32)       // top and bottom of the background
 
@@ -18,7 +19,7 @@ struct IconStyle: Identifiable {
         IconStyle(id: "cool", eyes: "open", skin: "shades", card: (0xD5F5EC, 0x99E0D0)),
         IconStyle(id: "royal", eyes: "wide", skin: "crown", body: 0x9B7BE8, card: (0x2A3563, 0x141A36)),
         IconStyle(id: "sleepy", eyes: "closed", skin: "witch", card: (0x4B5578, 0x232A45)),
-        IconStyle(id: "nerd", eyes: "focus", skin: "nerd", body: 0x5B8DEF, card: (0xFFF7D6, 0xFDE68A)),
+        IconStyle(id: "code", eyes: "focus", terminal: true, card: (0x1C1E24, 0x0B0C0F)),
     ]
 
     static func named(_ id: String) -> IconStyle { all.first { $0.id == id } ?? all[0] }
@@ -39,7 +40,7 @@ struct IconView: View {
             face.eyes = style.eyes
             let px = Clawd.pixels(face, skin: skin ?? .classic), typing = Clawd.pixels(Clawd.typing(0))
             let u = w * 0.66 / 18                                   // one pixel
-            let top = skin == nil ? -3 : min(0, px.acc.joined().map(\.y).min() ?? 0)
+            let top = style.terminal ? -6 : skin == nil ? -3 : min(0, px.acc.joined().map(\.y).min() ?? 0)
             let ox = (w - 18 * u) / 2, oy = (w - (14 - top) * u) / 2 - top * u     // hat to keyboard, centred
             func f(_ r: [PRect], _ c: Color, down: Double = 0) {
                 var p = Path()
@@ -47,7 +48,16 @@ struct IconView: View {
                 ctx.fill(p, with: .color(c))
             }
             f(px.body, Color(hex: style.body)); f(px.eyes, Color(hex: 0x141416))
-            if let skin {
+            if style.terminal {
+                // Title bar with the three window buttons, then a prompt with its cursor and two lines of code.
+                f([PRect(0, -6, 18, 6)], Color(hex: 0x3A3D46))
+                f([PRect(0.5, -4.5, 17, 4)], Color(hex: 0x0D1117))
+                f([PRect(1, -5.6, 1, 0.8)], Color(hex: 0xF87171)); f([PRect(3, -5.6, 1, 0.8)], Color(hex: 0xFBBF24))
+                f([PRect(5, -5.6, 1, 0.8)], Color(hex: 0x4ADE80))
+                f([PRect(1.5, -4, 1, 1), PRect(2.5, -3, 1, 1), PRect(1.5, -2, 1, 1), PRect(4.5, -2, 2, 1)], Color(hex: 0x4ADE80))
+                f([PRect(8, -3.75, 3, 0.75)], Color(hex: 0xC084FC)); f([PRect(12, -3.75, 4, 0.75)], Color(hex: 0x60A5FA))
+                f([PRect(9, -2, 4, 0.75)], Color(hex: 0xFBBF24)); f([PRect(14, -2, 2, 0.75)], Color(hex: 0x9CA3AF))
+            } else if let skin {
                 for (layer, rects) in zip(skin.layers, px.acc) { f(rects, Color(hexString: layer.color)) }
             } else {
                 // The hat: a menu bar with a few menu titles on the left and the two usage bars on the right.
@@ -57,8 +67,9 @@ struct IconView: View {
                 f([PRect(12, -2.5, 3, 0.75), PRect(12, -1.25, 2, 0.75)], Color(hex: 0x4ADE80))
             }
             // Two rows lower than in the menu bar, so his legs show: they are half of what makes him Clawd.
-            f(typing.kbd, Color(hex: 0x37474F), down: 2); f(typing.keys, Color(hex: 0x90A4AE), down: 2)
-            f(typing.lit, Color(hex: 0xECEFF1), down: 2)
+            f(typing.kbd, Color(hex: style.terminal ? 0x2A2D35 : 0x37474F), down: 2)
+            f(typing.keys, Color(hex: style.terminal ? 0x2F9E5B : 0x90A4AE), down: 2)
+            f(typing.lit, Color(hex: style.terminal ? 0xBBF7D0 : 0xECEFF1), down: 2)
         }
     }
 }
