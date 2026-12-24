@@ -5,7 +5,13 @@ All notable changes to Mini Crab (entries up to 0.7.2 are from Claudy Usage, whi
 Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the entry below. For Homebrew, download and source installations, see [Updating](README.md#install).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-24
+### Changed
+- The download is signed with a Developer ID and notarized by Apple: it opens without **Open Anyway**.
 ### Added
+- Hover the limits chart to see the running API cost up to that time.
+- Counts and prices in pixel digits.
 - Desktop and Notification Center widgets (small and medium) with Clawd, the 5-hour number and both bars.
 
 ## [1.0.0] - 2026-12-24

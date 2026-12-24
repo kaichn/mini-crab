@@ -12,6 +12,13 @@ final class ApiPriceTests: XCTestCase {
         XCTAssertEqual(ApiPrice.cost(model: "claude-opus-5", usage: ["input_tokens": m]).usd, 5, accuracy: 0.0001)
     }
 
+    func testCostUpToAnHour() {
+        var p = ProjectUsage()
+        p.usd = [10: 1, 11: 2, 12: 4]
+        XCTAssertEqual(p.cost(sinceHour: 11).usd, 6)
+        XCTAssertEqual(p.cost(sinceHour: 10, through: 11).usd, 3)
+    }
+
     func testUnknownModelIsIncompleteNotFree() {
         XCTAssertFalse(ApiPrice.cost(model: "claude-opus-9", usage: ["input_tokens": m]).complete)
     }

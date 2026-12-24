@@ -202,7 +202,13 @@ struct HistoryChart: View {
         if model.history.samples.isEmpty {
             Text(L.t("hist.starts")).font(.system(size: 10)).foregroundStyle(T.dim)
         } else if let hx = hover {
-            Text(hoverText(hx)).font(.system(size: 10)).foregroundStyle(T.muted).lineLimit(1).truncationMode(.tail)
+            HStack(spacing: 8) {
+                Text(hoverText(hx)).font(.system(size: 10)).foregroundStyle(T.muted).lineLimit(1).truncationMode(.tail)
+                Spacer(minLength: 0)
+                if let p = model.projects {          // what the tokens cost at API prices from the chart's start to here
+                    PixelText(text: PixelText.dollars(p.cost(sinceHour: range.t0 / 60, through: minute(at: hx) / 60).usd), unit: 1.4)
+                }
+            }
         } else {
             HStack(spacing: 12) {
                 legend(L.t("hist.5h"), T.ok); legend(L.t("hist.week"), T.accent)
@@ -232,9 +238,14 @@ struct HistoryChart: View {
         }
     }
 
+    private func minute(at hx: CGFloat) -> Int {
+        let (t0, t1) = range
+        return t0 + Int(CGFloat(t1 - t0) * min(max((hx - Self.inset) / max(1, width - 2 * Self.inset), 0), 1))
+    }
+
     private func hoverText(_ hx: CGFloat) -> String {
         let (t0, t1) = range
-        let t = t0 + Int(CGFloat(t1 - t0) * min(max((hx - Self.inset) / max(1, width - 2 * Self.inset), 0), 1))
+        let t = minute(at: hx)
         var parts = [L.date("EEE HH:mm").string(from: Date(timeIntervalSince1970: TimeInterval(t) * 60))]
         // Over a mark (within 6 points of the chart): say what happened there.
         let slack = Int(CGFloat(t1 - t0) * 6 / max(1, width - 2 * Self.inset))

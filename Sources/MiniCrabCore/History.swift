@@ -80,8 +80,8 @@ public struct ProjectUsage: Equatable, Sendable {
     public var usd: [Int: Double] = [:]                 // unix hour -> estimate at API prices
     public var unpriced: Set<Int> = []                  // hours with a model the price table does not know
 
-    public func cost(sinceHour: Int = .min) -> (usd: Double, complete: Bool) {
-        (usd.filter { $0.key >= sinceHour }.values.reduce(0, +), !unpriced.contains { $0 >= sinceHour })
+    public func cost(sinceHour: Int = .min, through: Int = .max) -> (usd: Double, complete: Bool) {
+        (usd.filter { $0.key >= sinceHour && $0.key <= through }.values.reduce(0, +), !unpriced.contains { $0 >= sinceHour && $0 <= through })
     }
     public init(hourly: [Int: [String: [String: Double]]] = [:], paths: [String: String] = [:]) {
         self.hourly = hourly; self.paths = paths

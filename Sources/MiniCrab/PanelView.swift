@@ -285,7 +285,7 @@ struct DetailsView: View {
                 Text(L.t("thisComputer")).font(.system(size: 9.5)).foregroundStyle(T.faint).help(L.t("thisComputer.tip"))
             }
             if let p = current {
-                HStack(alignment: .top, spacing: 26) {
+                HStack(alignment: .top, spacing: 20) {
                     stat(p.requests, L.word("request", p.requests))
                     stat(p.sessions, L.word("session", p.sessions))
                     costStat
@@ -425,9 +425,8 @@ struct DetailsView: View {
         if let p = model.projects {
             let c = p.cost(sinceHour: period == "day" ? Int(model.now.timeIntervalSince1970 / 3600) - 24 : Int.min)
             VStack(alignment: .leading, spacing: 0) {
-                Text("≈ " + c.usd.formatted(.currency(code: "USD").precision(.fractionLength(c.usd < 100 ? 2 : 0))))
-                    .font(.system(size: 22, weight: .light)).foregroundStyle(T.textHi).monospacedDigit()
-                Text(L.t(c.complete ? "cost.label" : "cost.partial")).font(.system(size: 10)).foregroundStyle(T.dim)
+                PixelText(text: PixelText.dollars(c.usd)).frame(height: 26)
+                Text(L.t(c.complete ? "cost.label" : "cost.partial")).font(.system(size: 9.5, design: .monospaced)).foregroundStyle(T.dim).fixedSize()
             }
             .help(L.t("cost.tip"))
         }
@@ -435,13 +434,13 @@ struct DetailsView: View {
 
     private func stat(_ n: Int, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(n.formatted()).font(.system(size: 22, weight: .light)).foregroundStyle(T.textHi).monospacedDigit()
-            Text(label).font(.system(size: 10)).foregroundStyle(T.dim)
+            PixelText(text: n.formatted()).frame(height: 26)
+            Text(label).font(.system(size: 9.5, design: .monospaced)).foregroundStyle(T.dim)
         }
     }
 
     private func heading(_ s: String) -> some View {
-        Text(s).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(T.dim)
+        Text(s).font(.system(size: 9.5, weight: .semibold, design: .monospaced)).foregroundStyle(T.dim)
     }
 
     /// label, a thin bar, the percentage: aligned columns so the eye can compare rows.
