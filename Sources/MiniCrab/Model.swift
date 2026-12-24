@@ -197,9 +197,10 @@ final class AppModel {
     private func sessionsChanged() {
         let waiting = sessions.filter(\.waiting)
         defer { prevWaiting = waiting.count }
+        if waiting.isEmpty && prevWaiting > 0 { Notifier.nothingWaiting() }
         guard waiting.count > prevWaiting, Prefs.shared.alertsNotifyWaiting, let s = waiting.first else { return }
         let where_ = [Redact.name(s.git?.repo ?? s.name, "project"), s.git.map { Redact.name($0.branch, "branch") }].compactMap { $0 }.joined(separator: " · ")
-        Notifier.post(L.t("notify.waiting"), where_)
+        Notifier.post(.waiting, L.t("notify.waiting"), where_, model: self)
     }
 
     /// The forecast says the 5 h limit comes within the hour and before the reset: one notification per window.
@@ -210,7 +211,7 @@ final class AppModel {
         guard Pace.alertDue(p, now: Date(), reset: reset, lastReset: last > 0 ? Date(timeIntervalSince1970: last) : nil),
               case .hits(let at) = p else { return }
         UserDefaults.standard.set(reset.timeIntervalSince1970, forKey: key)
-        Notifier.post(L.t("notify.pace", L.date("HH:mm").string(from: at)), L.t("notify.paceBody", L.date("HH:mm").string(from: reset)))
+        Notifier.post(.pace, L.t("notify.pace", L.date("HH:mm").string(from: at)), L.t("notify.paceBody", L.date("HH:mm").string(from: reset)), model: self)
     }
 
     /// A limit started over: Clawd celebrates, the bar and the widget sparkle for a few seconds.
@@ -219,13 +220,13 @@ final class AppModel {
         scene.celebrate()
         guard notify, Prefs.shared.alertsNotifyReset else { return }
         let name = L.t(e.window == .session ? "notify.session" : "notify.week")
-        Notifier.post(L.t(e.early ? "alert.resetEarly" : "alert.reset"), name)
+        Notifier.post(.reset, L.t(e.early ? "alert.resetEarly" : "alert.reset"), name, model: self)
     }
 
     /// Settings → "Preview": shows an alert for a few seconds without touching the real numbers.
     func previewAlert(waiting: Bool) {
-        if waiting { previewWaitingUntil = Date().addingTimeInterval(8); Notifier.post(L.t("notify.waiting"), "web-app · main") }
-        else { celebrate(ResetEvent(window: .session, early: false), notify: false); Notifier.post(L.t("alert.reset"), L.t("notify.session")) }
+        if waiting { previewWaitingUntil = Date().addingTimeInterval(8); scene.observe(model: self); Notifier.post(.waiting, L.t("notify.waiting"), "web-app · main", model: self) }
+        else { celebrate(ResetEvent(window: .session, early: false), notify: false); Notifier.post(.reset, L.t("alert.reset"), L.t("notify.session"), model: self) }
     }
 
     // MARK: demo data (screenshots)

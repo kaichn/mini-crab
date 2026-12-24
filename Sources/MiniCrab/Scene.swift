@@ -106,6 +106,7 @@ final class SceneModel {
         i.sessions = model.sessions.count
         i.busy = model.sessions.filter(\.busy).count
         i.waiting = model.sessions.filter(\.waiting).count
+        if let until = model.previewWaitingUntil, until > Date() { i.sessions = max(i.sessions, 1); i.waiting = max(i.waiting, 1) }    // Settings preview
         i.sessionPct = model.usage?.session?.percent
         i.sessionReset = model.usage?.session?.reset
         clawd.observe(i)

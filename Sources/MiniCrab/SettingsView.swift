@@ -213,6 +213,13 @@ struct BarTab: View {
             SwitchRow(label: L.t("alerts.notifyPace"), isOn: $prefs.alertsNotifyPace)
             SwitchRow(label: L.t("alerts.notifyReset"), isOn: $prefs.alertsNotifyReset)
             HStack(spacing: 8) {
+                Text(L.t("toast.hide")).font(.system(size: 12)).foregroundStyle(T.text2)
+                Spacer()
+                ForEach([3, 6, 15, 0], id: \.self) { n in
+                    Chip(text: n == 0 ? L.t("toast.click") : "\(n) s", selected: prefs.toastSeconds == n) { prefs.toastSeconds = n }
+                }
+            }
+            HStack(spacing: 8) {
                 ActionButton(text: L.t("alerts.previewWaiting"), systemImage: "questionmark.circle") { model.previewAlert(waiting: true) }
                 ActionButton(text: L.t("alerts.previewReset"), systemImage: "sparkles") { model.previewAlert(waiting: false) }
             }

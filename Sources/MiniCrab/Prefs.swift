@@ -92,6 +92,7 @@ final class Prefs: @unchecked Sendable {
     var alertsAnimate: Bool { didSet { d.set(alertsAnimate, forKey: "alertsAnimate") } }
     var alertsNotifyWaiting: Bool { didSet { d.set(alertsNotifyWaiting, forKey: "alertsNotifyWaiting") } }
     var alertsNotifyReset: Bool { didSet { d.set(alertsNotifyReset, forKey: "alertsNotifyReset") } }
+    var toastSeconds: Int { didSet { d.set(toastSeconds, forKey: "toastSeconds") } }        // 0 = until clicked
     var alertsNotifyPace: Bool { didSet { d.set(alertsNotifyPace, forKey: "alertsNotifyPace") } }
     var floatOpen: Bool { didSet { d.set(floatOpen, forKey: "floatOpen") } }
     var floatExpanded: Bool { didSet { d.set(floatExpanded, forKey: "floatExpanded") } }
@@ -120,7 +121,7 @@ final class Prefs: @unchecked Sendable {
         warnPercent = i("warnPercent", Format.warnPercent); critPercent = i("critPercent", Format.critPercent)
         weatherManual = b("weatherManual", false)
         weatherLat = d.string(forKey: "weatherLatText") ?? ""; weatherLon = d.string(forKey: "weatherLonText") ?? ""
-        alertsAnimate = b("alertsAnimate", true); alertsNotifyWaiting = b("alertsNotifyWaiting", false); alertsNotifyReset = b("alertsNotifyReset", false); alertsNotifyPace = b("alertsNotifyPace", true)
+        toastSeconds = i("toastSeconds", 6); alertsAnimate = b("alertsAnimate", true); alertsNotifyWaiting = b("alertsNotifyWaiting", false); alertsNotifyReset = b("alertsNotifyReset", false); alertsNotifyPace = b("alertsNotifyPace", true)
         floatOpen = b("floatOpen", false); floatExpanded = b("floatExpanded", true)
         floatOnTop = b("floatOnTop", true); floatGlass = b("floatGlass", true); floatOpacity = i("floatOpacity", 100)
         hotkeyCode = i("hotkeyCode", -1); hotkeyMods = i("hotkeyMods", 0); hotkeyLabel = d.string(forKey: "hotkeyLabel") ?? ""
