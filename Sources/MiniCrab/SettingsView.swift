@@ -108,6 +108,18 @@ struct LookTab: View {
                 .help(L.t("skin.ownTip"))
             }
         }
+        group(L.t("set.appIcon")) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                ForEach(IconStyle.all) { s in
+                    card(name: L.t("icon." + s.id), selected: prefs.appIcon == s.id) {
+                        IconView(style: s).frame(width: 52, height: 52)
+                    } action: {
+                        prefs.appIcon = s.id
+                        AppIcon.apply(s.id)
+                    }
+                }
+            }
+        }
         .onAppear { Skins.reload(); skins = Skins.all() }
     }
 

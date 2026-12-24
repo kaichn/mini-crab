@@ -68,6 +68,7 @@ final class Prefs: @unchecked Sendable {
     var accent: String { didSet { d.set(accent, forKey: "accent"); refreshPalette() } }   // "" = the theme's own
     var skin: String { didSet { d.set(skin, forKey: "skin") } }
     var barStyle: String { didSet { d.set(barStyle, forKey: "barStyle") } }          // bars, barsNumbers, numbers
+    var appIcon: String { didSet { d.set(appIcon, forKey: "appIcon") } }
     var showClawd: Bool { didSet { d.set(showClawd, forKey: "showClawd") } }
     var menuBarClawd: Bool { didSet { d.set(menuBarClawd, forKey: "menuBarClawd") } }
     var barMotion: String { didSet { d.set(barMotion, forKey: "barMotion") } }        // still, calm, lively
@@ -113,6 +114,7 @@ final class Prefs: @unchecked Sendable {
         let t = d.string(forKey: "theme") ?? "classic", a = d.string(forKey: "accent") ?? ""
         theme = t; accent = a
         skin = d.string(forKey: "skin") ?? "classic"
+        appIcon = d.string(forKey: "appIcon") ?? "classic"
         barStyle = d.string(forKey: "barStyle") ?? "bars"
         vividSky = b("vividSky", false); reduceMotion = b("reduceMotion", false); barResets = b("barResets", false)
         showClawd = b("showClawd", true); menuBarClawd = b("menuBarClawd", true); barLarge = b("barLarge", true)

@@ -164,34 +164,3 @@ enum Snapshot {
         try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
     }
 }
-
-
-/// The app icon: Clawd at his keyboard wearing a Mac menu bar as a hat, on a warm cream card.
-struct IconView: View {
-    var body: some View {
-        Canvas { ctx, size in
-            let w = size.width
-            let card = Path(roundedRect: CGRect(x: w * 0.098, y: w * 0.098, width: w * 0.804, height: w * 0.804), cornerRadius: w * 0.18)
-            ctx.fill(card, with: .linearGradient(Gradient(colors: [Color(hex: 0xFAF9F5), Color(hex: 0xEDE9DC)]),
-                                                 startPoint: .zero, endPoint: CGPoint(x: 0, y: w)))
-            var wink = ClawdFrame()
-            wink.eyes = "wink"
-            let px = Clawd.pixels(wink), typing = Clawd.pixels(Clawd.typing(0))
-            let u = (w * 0.66 / 18).rounded()          // one pixel
-            let ox = (w - 18 * u) / 2, oy = (w - 17 * u) / 2 + 3 * u          // three rows above his head for the hat
-            func f(_ r: [PRect], _ c: UInt32, down: Double = 0) {
-                var p = Path()
-                for q in r { p.addRect(CGRect(x: ox + q.x * u, y: oy + (q.y + down) * u, width: q.w * u, height: q.h * u)) }
-                ctx.fill(p, with: .color(Color(hex: c)))
-            }
-            f(px.body, 0xD77757); f(px.eyes, 0x141416)
-            // The hat: a menu bar with a few menu titles on the left and the two usage bars on the right.
-            f([PRect(0, -3, 18, 3)], 0x1F2023)
-            f([PRect(1, -2, 1, 1), PRect(3, -2, 2, 1), PRect(6, -2, 2, 1)], 0xF4F4F5)
-            f([PRect(12, -2.5, 5, 0.75), PRect(12, -1.25, 5, 0.75)], 0x5B5D63)
-            f([PRect(12, -2.5, 3, 0.75), PRect(12, -1.25, 2, 0.75)], 0x4ADE80)
-            // Two rows lower than in the menu bar, so his legs show: they are half of what makes him Clawd.
-            f(typing.kbd, 0x37474F, down: 2); f(typing.keys, 0x90A4AE, down: 2); f(typing.lit, 0xECEFF1, down: 2)
-        }
-    }
-}
