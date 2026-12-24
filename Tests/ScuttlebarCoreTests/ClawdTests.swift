@@ -128,9 +128,11 @@ final class DevMenuTests: XCTestCase {
 
     func testForcedPhaseMakesNight() {
         let s = Sky(seed: 1)
+        // A longitude that fits this computer's zone: elsewhere the sun sets "before" it rises and noon is night.
+        let lon = Double(TimeZone.current.secondsFromGMT()) / 240
         s.forcePhase = "night"
-        XCTAssertFalse(s.step(w: 200, h: 50, lon: -46.63).stars.isEmpty)
+        XCTAssertFalse(s.step(w: 200, h: 50, lon: lon).stars.isEmpty)
         s.forcePhase = "day"
-        XCTAssertTrue(s.step(w: 200, h: 50, lon: -46.63).stars.isEmpty)
+        XCTAssertTrue(s.step(w: 200, h: 50, lon: lon).stars.isEmpty)
     }
 }
