@@ -16,7 +16,7 @@ struct MiniCrabApp: App {
         if !a.contains(where: { $0.hasPrefix("--") }) {
             LoginItem.enableOnFirstRun()
             DispatchQueue.main.async { MainActor.assumeIsolated {
-                if !AppIcon.isBuiltIn { AppIcon.apply() }
+                if Prefs.shared.appIcon != "classic" { AppIcon.apply(Prefs.shared.appIcon) }
             } }
         }
         if let i = a.firstIndex(of: "--snapshot"), i + 1 < a.count {
