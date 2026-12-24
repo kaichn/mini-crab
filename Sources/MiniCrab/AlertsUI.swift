@@ -8,10 +8,9 @@ import MiniCrabCore
 enum ToastKind {
     case waiting, reset, pace
     var color: Color { self == .reset ? T.ok : T.warn }
-    var mark: String { self == .waiting ? "? " : self == .reset ? "✦ " : "! " }
 }
 
-/// Our own card instead of a system notification, which cannot be styled: a small copy of the panel.
+/// Our own card instead of a system notification, which cannot be styled: in the panel's style.
 /// It does not know about Focus and leaves nothing in Notification Center.
 @MainActor enum Notifier {
     private static var panel: NSPanel?
@@ -94,7 +93,7 @@ private final class ClickHost<V: View>: NSHostingView<V> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
-/// The panel in small: its background, its sky with Clawd and the 5-hour number, its bar. A click puts it away.
+/// Clawd under the panel's sky, then what happened in large and the detail under it. A click puts it away.
 struct Toast: View {
     let kind: ToastKind
     let title: String
@@ -103,27 +102,20 @@ struct Toast: View {
     let state: ToastState
 
     var body: some View {
-        let percent = model.usage?.session?.percent
-        VStack(alignment: .leading, spacing: 7) {
-            HStack {
-                Text(kind.mark + title).font(.system(size: 10.5, weight: .semibold)).foregroundStyle(kind.color)
-                    .padding(.horizontal, 8).padding(.vertical, 2)
-                    .background(Capsule().fill(kind.color.opacity(0.2)))
-                    .overlay(Capsule().stroke(kind.color.opacity(0.8), lineWidth: 1))
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                Spacer()
-                if let percent { HeartsView(halves: Format.heartHalves(sessionPercent: percent)) }
+        VStack(alignment: .leading, spacing: 4) {
+            if Prefs.shared.showClawd || Prefs.shared.showSky {
+                SceneCanvas(scene: model.scene)
+                    .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.1),
+                                                 .init(color: .black, location: 0.9), .init(color: .clear, location: 1)],
+                                         startPoint: .leading, endPoint: .trailing))
+                    .frame(height: 56)                 // the panel's size: both draw the same scene
+                    .padding(.bottom, 4)
             }
-            HeroView(scene: model.scene, model: model)
-            GeometryReader { g in
-                ZStack(alignment: .leading) {
-                    Capsule().fill(T.track)
-                    Capsule().fill(T.level(percent ?? 0)).frame(width: g.size.width * CGFloat(min(max(percent ?? 0, 0), 100)) / 100)
-                }
-            }
-            .frame(height: 6)
+            Text(title).font(.system(size: 17, weight: .semibold)).foregroundStyle(kind.color)
+                .fixedSize(horizontal: false, vertical: true)
             Text(message).font(.system(size: 12)).foregroundStyle(T.text2).fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 14).padding(.top, 11).padding(.bottom, 12)
         .frame(width: 300)
         .background(T.bg)
