@@ -19,7 +19,7 @@ struct IconStyle: Identifiable {
         IconStyle(id: "cool", eyes: "open", skin: "shades", card: (0xD5F5EC, 0x99E0D0)),
         IconStyle(id: "royal", eyes: "wide", skin: "crown", body: 0x9B7BE8, card: (0x2A3563, 0x141A36)),
         IconStyle(id: "sleepy", eyes: "closed", skin: "witch", card: (0x4B5578, 0x232A45)),
-        IconStyle(id: "code", eyes: "focus", terminal: true, card: (0x1C1E24, 0x0B0C0F)),
+        IconStyle(id: "code", eyes: "open", terminal: true, card: (0x1C1E24, 0x0B0C0F)),
     ]
 
     static func named(_ id: String) -> IconStyle { all.first { $0.id == id } ?? all[0] }
@@ -57,6 +57,9 @@ struct IconView: View {
                 f([PRect(1.5, -4, 1, 1), PRect(2.5, -3, 1, 1), PRect(1.5, -2, 1, 1), PRect(4.5, -2, 2, 1)], Color(hex: 0x4ADE80))
                 f([PRect(8, -3.75, 3, 0.75)], Color(hex: 0xC084FC)); f([PRect(12, -3.75, 4, 0.75)], Color(hex: 0x60A5FA))
                 f([PRect(9, -2, 4, 0.75)], Color(hex: 0xFBBF24)); f([PRect(14, -2, 2, 0.75)], Color(hex: 0x9CA3AF))
+                // Shades slid half down: his eyes peek out underneath, a line of code glinting in the lenses.
+                f([PRect(3, 1.5, 13, 0.5), PRect(3.75, 1.5, 4.5, 1.5), PRect(10.75, 1.5, 4.5, 1.5)], Color(hex: 0x111318))
+                f([PRect(4.5, 2, 1.5, 0.4), PRect(11.5, 2, 1.5, 0.4)], Color(hex: 0x4ADE80))
             } else if let skin {
                 for (layer, rects) in zip(skin.layers, px.acc) { f(rects, Color(hexString: layer.color)) }
             } else {
