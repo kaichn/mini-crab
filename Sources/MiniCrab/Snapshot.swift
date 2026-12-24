@@ -174,7 +174,9 @@ struct IconView: View {
             let card = Path(roundedRect: CGRect(x: w * 0.098, y: w * 0.098, width: w * 0.804, height: w * 0.804), cornerRadius: w * 0.18)
             ctx.fill(card, with: .linearGradient(Gradient(colors: [Color(hex: 0xFAF9F5), Color(hex: 0xEDE9DC)]),
                                                  startPoint: .zero, endPoint: CGPoint(x: 0, y: w)))
-            let px = Clawd.pixels(ClawdFrame()), typing = Clawd.pixels(Clawd.typing(0))
+            var happy = ClawdFrame()
+            happy.eyes = "happy"
+            let px = Clawd.pixels(happy), typing = Clawd.pixels(Clawd.typing(0))
             let u = (w * 0.66 / 18).rounded()          // one pixel
             let ox = (w - 18 * u) / 2, oy = (w - 17 * u) / 2 + 3 * u          // three rows above his head for the hat
             func f(_ r: [PRect], _ c: UInt32, down: Double = 0) {
