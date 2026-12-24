@@ -181,7 +181,9 @@ struct BarTab: View {
                 }
             }
             SwitchRow(label: L.t("show.resets"), hint: L.t("show.resets.hint"), isOn: $prefs.barResets)
-            SwitchRow(label: L.t("show.barClawd"), isOn: $prefs.menuBarClawd)
+        }
+        group(L.t("show.barClawd")) {
+            SwitchRow(label: L.t("bar.show"), isOn: $prefs.menuBarClawd)
             if prefs.menuBarClawd {
                 SwitchRow(label: L.t("bar.large"), isOn: $prefs.barLarge)
                 HStack(spacing: 8) {

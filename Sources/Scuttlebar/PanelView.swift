@@ -507,14 +507,6 @@ struct MoreMenu: View {
                 if on { let from = NSApp.keyWindow?.frame; FloatingWidget.shared.show(model: model, from: from); NSApp.keyWindow?.close() }
                 else { FloatingWidget.shared.hide() }
             }))
-            Menu(L.t("show.barClawd")) {
-                @Bindable var prefs = Prefs.shared
-                Toggle(L.t("show.barClawd"), isOn: $prefs.menuBarClawd)
-                Toggle(L.t("bar.large"), isOn: $prefs.barLarge)
-                Picker(L.t("bar.motion"), selection: $prefs.barMotion) {
-                    ForEach(BarMotion.allCases, id: \.self) { Text(L.t("motion." + $0.rawValue)).tag($0.rawValue) }
-                }
-            }
             Toggle(L.t("menu.launch"), isOn: Binding(get: { login }, set: { LoginItem.set($0); login = LoginItem.isOn }))
             Divider()
             Button(L.t("menu.quit")) { NSApp.terminate(nil) }
