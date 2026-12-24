@@ -1,5 +1,5 @@
 import XCTest
-@testable import ClaudyCore
+@testable import ScuttlebarCore
 
 final class UsageParserTests: XCTestCase {
     var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = TimeZone(identifier: "America/Sao_Paulo")!; return c }
@@ -91,7 +91,7 @@ final class UsageParserTests: XCTestCase {
 final class GitInfoTests: XCTestCase {
     func testRepoAndLinkedWorktree() throws {
         let fm = FileManager.default
-        let root = fm.temporaryDirectory.appendingPathComponent("claudy-git-\(UUID().uuidString)")
+        let root = fm.temporaryDirectory.appendingPathComponent("scuttlebar-git-\(UUID().uuidString)")
         defer { try? fm.removeItem(at: root) }
         let repo = root.appendingPathComponent("myrepo")
         try fm.createDirectory(at: repo.appendingPathComponent(".git/worktrees/feat-x"), withIntermediateDirectories: true)

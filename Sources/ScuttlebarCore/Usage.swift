@@ -249,10 +249,10 @@ final class Flag: @unchecked Sendable {
     var value: Bool { lock.lock(); defer { lock.unlock() }; return v }
 }
 
-/// ~/Library/Logs/ClaudyUsage.log, so failures can be read without a debugger.
+/// ~/Library/Logs/Scuttlebar.log, so failures can be read without a debugger.
 public enum Log {
     public static func write(_ s: String) {
-        let url = URL(fileURLWithPath: NSHomeDirectory() + "/Library/Logs/ClaudyUsage.log")
+        let url = URL(fileURLWithPath: NSHomeDirectory() + "/Library/Logs/Scuttlebar.log")
         // Local time with its offset, and a log that cannot grow without end.
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd HH:mm:ss xx"
         let line = "\(f.string(from: Date())) \(s)\n"

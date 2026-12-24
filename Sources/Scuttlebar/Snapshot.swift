@@ -1,21 +1,21 @@
 import SwiftUI
 import AppKit
-import ClaudyCore
+import ScuttlebarCore
 
 /// Dev aid: renders the views offscreen, so the look can be checked without screen-recording permission.
 @MainActor
 enum Snapshot {
     static func schedule(dir: String) {
         let env = ProcessInfo.processInfo.environment
-        if env["CLAUDY_DETAILS"] != nil { UserDefaults.standard.set(true, forKey: "detailsOpen") }
-        if let per = env["CLAUDY_PERIOD"] { UserDefaults.standard.set(per, forKey: "period") }
+        if env["SCUTTLEBAR_DETAILS"] != nil { UserDefaults.standard.set(true, forKey: "detailsOpen") }
+        if let per = env["SCUTTLEBAR_PERIOD"] { UserDefaults.standard.set(per, forKey: "period") }
         let model = AppModel()
         model.persist = false
         model.refreshProjects(force: true)
-        if env["CLAUDY_FAKE_HISTORY"] != nil {          // a believable week, in memory only
+        if env["SCUTTLEBAR_FAKE_HISTORY"] != nil {          // a believable week, in memory only
             var h = UsageHistory()
             let now = Date()
-            let span = Int((Double(env["CLAUDY_FAKE_HISTORY"] ?? "") ?? 168) * 60)
+            let span = Int((Double(env["SCUTTLEBAR_FAKE_HISTORY"] ?? "") ?? 168) * 60)
             for m in stride(from: span, through: 0, by: -5) {
                 let t = now.addingTimeInterval(-Double(m) * 60)
                 let hr = Double(m) / 60
@@ -27,12 +27,12 @@ enum Snapshot {
             model.history = h
         }
         if let sk = skinFromEnv() { model.scene.skinOverride = sk }
-        if let la = ProcessInfo.processInfo.environment["CLAUDY_LAT"].flatMap(Double.init),
-           let lo = ProcessInfo.processInfo.environment["CLAUDY_LON"].flatMap(Double.init) {
+        if let la = ProcessInfo.processInfo.environment["SCUTTLEBAR_LAT"].flatMap(Double.init),
+           let lo = ProcessInfo.processInfo.environment["SCUTTLEBAR_LON"].flatMap(Double.init) {
             model.scene.skySim.lat = la; model.scene.lon = lo; model.scene.refreshWeather(force: true)
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
-            model.scene.warmup(Int(ProcessInfo.processInfo.environment["CLAUDY_TICKS"] ?? "") ?? 60)
+            model.scene.warmup(Int(ProcessInfo.processInfo.environment["SCUTTLEBAR_TICKS"] ?? "") ?? 60)
             write(PanelView(model: model).environment(\.colorScheme, .dark), "\(dir)/panel.png")
             write(MenuBarLabel.content(model)
                 .padding(8).background(Color(white: 0.15)), "\(dir)/bar.png")
@@ -78,7 +78,7 @@ enum Snapshot {
     /// `--settings DIR`: every tab of the settings window as a PNG.
     static func settings(dir: String) {
         let model = AppModel(); model.persist = false
-        if let l = ProcessInfo.processInfo.environment["CLAUDY_LANG"] { Prefs.shared.language = l }
+        if let l = ProcessInfo.processInfo.environment["SCUTTLEBAR_LANG"] { Prefs.shared.language = l }
         for tab in ["look", "bar", "system", "claude"] {
             write(SettingsView(model: model, tab: tab, scrolls: false), "\(dir)/settings-\(tab).png")
         }
@@ -87,7 +87,7 @@ enum Snapshot {
         exit(0)
     }
 
-    /// `--readme DIR` (with CLAUDY_DEMO=1): the pictures of the README: the panel, every settings tab, Clawd in a few situations.
+    /// `--readme DIR` (with SCUTTLEBAR_DEMO=1): the pictures of the README: the panel, every settings tab, Clawd in a few situations.
     static func readme(dir: String) {
         DevFlags.offscreen = true
         let model = AppModel()
@@ -150,9 +150,9 @@ enum Snapshot {
         exit(0)
     }
 
-    /// CLAUDY_SKIN=<id> previews a skin (built in or from the user folder) without touching the saved choice.
+    /// SCUTTLEBAR_SKIN=<id> previews a skin (built in or from the user folder) without touching the saved choice.
     private static func skinFromEnv() -> Skin? {
-        guard let id = ProcessInfo.processInfo.environment["CLAUDY_SKIN"]?.lowercased() else { return nil }
+        guard let id = ProcessInfo.processInfo.environment["SCUTTLEBAR_SKIN"]?.lowercased() else { return nil }
         return Skins.all().first { $0.id == id }
     }
 

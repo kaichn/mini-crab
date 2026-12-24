@@ -1,5 +1,5 @@
 import ServiceManagement
-import ClaudyCore
+import ScuttlebarCore
 
 /// Launch at login through the system's login items. Needs the app to run from a normal location (~/Applications).
 enum LoginItem {

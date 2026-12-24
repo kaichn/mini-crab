@@ -1,5 +1,5 @@
 import SwiftUI
-import ClaudyCore
+import ScuttlebarCore
 
 /// "When you use it": the last 7 days by hour, one cell per real hour, intensity = the usage weight of that hour.
 /// Hover names the cell and its share of the week.

@@ -1,4 +1,4 @@
-# Claudy Usage (macOS)
+# Scuttlebar (macOS)
 
 Menu bar app that shows Claude plan limits (5h session, week, Fable) with Clawd the crab and a live sky.
 A Swift port of [Enhed/clawd-usage-winwidget](https://github.com/Enhed/clawd-usage-winwidget) (PowerShell/WPF, MIT).
@@ -8,24 +8,24 @@ Status and backlog: `docs/STATUS.md`. Keep it current: move items when they are 
 Original vs ours, feature by feature: `docs/PARITY.md`. Making skins, moves and sky sprites: `docs/CREATING-ART.md`.
 
 ## Layout
-- `Sources/ClaudyCore`: no UI, testable. `Usage.swift` (probe + parser), `Sessions.swift` (+ git/worktree), `Status.swift`, `Format.swift`, `Clawd.swift` (pixel map, sequences, skins), `Mascot.swift` (mood/walk state machine), `History.swift` (5h/week samples + project scan of the transcripts), `Sky.swift` (weather, sun, moon, sim), `ClaudeSettings.swift` (order-keeping JSON editor for `~/.claude/settings.json`).
-- `Sources/ClaudyUsage`: SwiftUI. `App.swift` (MenuBarExtra + bar label), `PanelView.swift`, `Scene.swift` (sky/Clawd canvas), `Model.swift` (polling), `Location.swift`, `HistoryView.swift` (24h / week chart), `Prefs.swift` (every user choice + themes), `Strings.swift` / `StringsClaude.swift` (all text, en + pt), `SettingsView.swift` / `SettingsUI.swift` / `ClaudeSettingsView.swift` (settings window), `FloatingWidget.swift` (the floating card / bubble in its own NSPanel), `Snapshot.swift` (dev aid).
-- `Sources/ClaudyUsage/skins/*.txt`: built-in skins (copied from the original, MIT). Own skins: `~/Library/Application Support/ClaudyUsage/skins`.
+- `Sources/ScuttlebarCore`: no UI, testable. `Usage.swift` (probe + parser), `Sessions.swift` (+ git/worktree), `Status.swift`, `Format.swift`, `Clawd.swift` (pixel map, sequences, skins), `Mascot.swift` (mood/walk state machine), `History.swift` (5h/week samples + project scan of the transcripts), `Sky.swift` (weather, sun, moon, sim), `ClaudeSettings.swift` (order-keeping JSON editor for `~/.claude/settings.json`).
+- `Sources/Scuttlebar`: SwiftUI. `App.swift` (MenuBarExtra + bar label), `PanelView.swift`, `Scene.swift` (sky/Clawd canvas), `Model.swift` (polling), `Location.swift`, `HistoryView.swift` (24h / week chart), `Prefs.swift` (every user choice + themes), `Strings.swift` / `StringsClaude.swift` (all text, en + pt), `SettingsView.swift` / `SettingsUI.swift` / `ClaudeSettingsView.swift` (settings window), `FloatingWidget.swift` (the floating card / bubble in its own NSPanel), `Snapshot.swift` (dev aid).
+- `Sources/Scuttlebar/skins/*.txt`: built-in skins (copied from the original, MIT). Own skins: `~/Library/Application Support/Scuttlebar/skins`.
 - Mascot/sky code keeps the original's units (Px 2.0, Py 2.2); the view scales by `SceneModel.scale`.
 
 ## Commands
 ```
-S=$HOME/Library/Caches/claudy-build
+S=$HOME/Library/Caches/scuttlebar-build
 swift build --scratch-path $S
 swift test  --scratch-path $S
-./scripts/bundle.sh                     # builds and signs ~/Applications/ClaudyUsage.app
-$S/debug/ClaudyUsage --snapshot DIR     # panel.png with live data, no screen-recording permission needed
-$S/debug/ClaudyUsage --settings DIR     # settings-<tab>.png (env CLAUDY_LANG=pt for Portuguese)
-$S/debug/ClaudyUsage --float-test DIR   # opens the REAL floating window and writes float-*.png of the screen around it (own windows only: no permission needed)
-$S/debug/ClaudyUsage --scenes DIR       # sheet.png: Clawd + sky in 8 situations
-                                        # env CLAUDY_SKIN=<id> and CLAUDY_SKINS_DIR=<folder> preview a skin
+./scripts/bundle.sh                     # builds and signs ~/Applications/Scuttlebar.app
+$S/debug/Scuttlebar --snapshot DIR     # panel.png with live data, no screen-recording permission needed
+$S/debug/Scuttlebar --settings DIR     # settings-<tab>.png (env SCUTTLEBAR_LANG=pt for Portuguese)
+$S/debug/Scuttlebar --float-test DIR   # opens the REAL floating window and writes float-*.png of the screen around it (own windows only: no permission needed)
+$S/debug/Scuttlebar --scenes DIR       # sheet.png: Clawd + sky in 8 situations
+                                        # env SCUTTLEBAR_SKIN=<id> and SCUTTLEBAR_SKINS_DIR=<folder> preview a skin
 ```
-`--snapshot` accepts env `CLAUDY_LAT`, `CLAUDY_LON`, `CLAUDY_TICKS`, `CLAUDY_DETAILS`, `CLAUDY_MORE`, `CLAUDY_PERIOD=week`, `CLAUDY_FAKE_HISTORY` (a made-up week for the chart). Both modes quit by themselves; on a build error the old binary
+`--snapshot` accepts env `SCUTTLEBAR_LAT`, `SCUTTLEBAR_LON`, `SCUTTLEBAR_TICKS`, `SCUTTLEBAR_DETAILS`, `SCUTTLEBAR_MORE`, `SCUTTLEBAR_PERIOD=week`, `SCUTTLEBAR_FAKE_HISTORY` (a made-up week for the chart). Both modes quit by themselves; on a build error the old binary
 may run instead, so check the build output first.
 
 ## Gotchas (each one cost time)
@@ -36,16 +36,16 @@ may run instead, so check the build output first.
 - **Sessions `procStart` is UTC** (`Sat Oct 17 17:05:28 2026`), not local. Compared with `sysctl` start time, 5 s drift.
 - Never run `/usage` through a shell that rewrites paths (Git Bash): it spends tokens. We spawn with an argv array.
 - `MenuBarExtra` label drops custom shapes: the two mini bars are rendered with `ImageRenderer` to a bitmap.
-- SwiftPM resources: `bundle.sh` must copy `ClaudyUsage_ClaudyUsage.bundle` into `Contents/Resources`, or `Bundle.module` crashes on launch.
-- Failures of the usage probe go to `~/Library/Logs/ClaudyUsage.log`.
+- SwiftPM resources: `bundle.sh` must copy `Scuttlebar_Scuttlebar.bundle` into `Contents/Resources`, or `Bundle.module` crashes on launch.
+- Failures of the usage probe go to `~/Library/Logs/Scuttlebar.log`.
 
 ## Release
 1. Put the new number in `VERSION`; move the `[Unreleased]` notes of `CHANGELOG.md` under a new `## [x.y.z] - date` heading.
 2. `swift test`, `./scripts/bundle.sh`, look at the app.
-3. `./scripts/package.sh` makes `dist/ClaudyUsage-X.Y.Z-macos.zip` (+ `.sha256`, universal, ad-hoc signed, not notarized).
+3. `./scripts/package.sh` makes `dist/Scuttlebar-X.Y.Z-macos.zip` (+ `.sha256`, universal, ad-hoc signed, not notarized).
 4. Commit, `git tag -a vX.Y.Z`, push with the tag, and `gh release create vX.Y.Z --notes-file <the changelog entry> dist/*.zip dist/*.sha256`.
-5. Bump `version` and `sha256` in `Casks/claudy-usage.rb` of the tap repo `juliobianco/homebrew-tap` (`~/Documents/VSCODE/homebrew-tap`), commit and push.
-Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in the README). Use `CLAUDY_DEMO=1` for made-up data, or `CLAUDY_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture. The cover image is `docs/images/social-preview.png`; it is uploaded by hand in the repo's Settings → Social preview (no API for it).
+5. Bump `version` and `sha256` in `Casks/scuttlebar.rb` of the tap repo `juliobianco/homebrew-tap` (`~/Documents/VSCODE/homebrew-tap`), commit and push.
+Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in the README). Use `SCUTTLEBAR_DEMO=1` for made-up data, or `SCUTTLEBAR_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture. The cover image is `docs/images/social-preview.png`; it is uploaded by hand in the repo's Settings → Social preview (no API for it).
 
 ## Project routine
 - The public plan is `ROADMAP.md`; each item links to an issue. Add or close issues as the work moves, and keep `docs/STATUS.md` (the working log) and `CHANGELOG.md` (*Unreleased*) current with every change.

@@ -1,16 +1,16 @@
 import SwiftUI
 import AppKit
-import ClaudyCore
+import ScuttlebarCore
 
 @main
-struct ClaudyApp: App {
+struct ScuttlebarApp: App {
     @State private var model = AppModel()
 
     init() {
         // One copy only: a second launch of the same bundle quits at once.
         if let id = Bundle.main.bundleIdentifier,
            NSRunningApplication.runningApplications(withBundleIdentifier: id).count > 1 { exit(0) }
-        // `ClaudyUsage --snapshot DIR`: render the panel and the bar label to PNGs (for checking the look), then quit.
+        // `Scuttlebar --snapshot DIR`: render the panel and the bar label to PNGs (for checking the look), then quit.
         let a = CommandLine.arguments
         if a.contains(where: { ["--snapshot", "--scenes", "--settings", "--readme", "--gifs", "--banner"].contains($0) }) { DevFlags.offscreen = true }
         if !a.contains(where: { $0.hasPrefix("--") }) { LoginItem.enableOnFirstRun() }

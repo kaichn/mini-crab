@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import ClaudyCore
+import ScuttlebarCore
 
 enum SettingsWindow {
     /// The menu bar app has no Dock icon, so the window has to be brought forward by hand.
@@ -101,7 +101,7 @@ struct LookTab: View {
                 card(name: L.t("skin.own"), selected: false) {
                     Image(systemName: "folder").font(.system(size: 20)).foregroundStyle(T.muted)
                 } action: {
-                    let dir = URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support/ClaudyUsage/skins")
+                    let dir = URL(fileURLWithPath: NSHomeDirectory() + "/Library/Application Support/Scuttlebar/skins")
                     try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
                     NSWorkspace.shared.open(dir)
                 }
@@ -276,7 +276,7 @@ struct SystemTab: View {
         group(L.t("set.files")) {
             HStack(spacing: 8) {
                 ActionButton(text: L.t("open.log"), systemImage: "doc.text") {
-                    NSWorkspace.shared.open(URL(fileURLWithPath: NSHomeDirectory() + "/Library/Logs/ClaudyUsage.log"))
+                    NSWorkspace.shared.open(URL(fileURLWithPath: NSHomeDirectory() + "/Library/Logs/Scuttlebar.log"))
                 }
                 ActionButton(text: L.t("open.data"), systemImage: "folder") {
                     NSWorkspace.shared.open(UsageHistory.fileURL.deletingLastPathComponent())

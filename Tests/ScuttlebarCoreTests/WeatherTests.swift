@@ -1,5 +1,5 @@
 import XCTest
-@testable import ClaudyCore
+@testable import ScuttlebarCore
 
 final class WeatherTests: XCTestCase {
     func testMetNoSymbolsMapToWMO() {

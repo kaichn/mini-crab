@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "ClaudyUsage",
+    name: "Scuttlebar",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "ClaudyCore"),
-        .executableTarget(name: "ClaudyUsage", dependencies: ["ClaudyCore"], resources: [.copy("skins")]),
-        .testTarget(name: "ClaudyCoreTests", dependencies: ["ClaudyCore"]),
+        .target(name: "ScuttlebarCore"),
+        .executableTarget(name: "Scuttlebar", dependencies: ["ScuttlebarCore"], resources: [.copy("skins")]),
+        .testTarget(name: "ScuttlebarCoreTests", dependencies: ["ScuttlebarCore"]),
     ]
 )

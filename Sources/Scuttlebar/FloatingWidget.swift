@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import ClaudyCore
+import ScuttlebarCore
 
 // A small window that floats over everything and can be put anywhere: the dropdown's compact card (sky, Clawd,
 // the 5h number, the week) that folds into a bubble with the two rings, and back. It shows what the menu bar

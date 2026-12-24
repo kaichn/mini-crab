@@ -1,4 +1,4 @@
-# Claudy Usage guide
+# Scuttlebar guide
 
 Detailed reference for the panel, floating widget, Clawd, settings and data sources.
 For requirements and installation, see the [README](../README.md#install).
@@ -108,7 +108,7 @@ Behind him is a **sky** that follows the real sunrise and sunset where you are: 
 
 ## Skins and your own art
 
-Clawd comes with 13 skins (a bow, a crown, cat ears, a frost body, a halo, headphones, nerd glasses, a party hat, a Santa hat, shades, tired eyes, a top hat, a witch hat). A skin is a plain text file; drop yours in `~/Library/Application Support/ClaudyUsage/skins/` and pick its card in Settings → Look:
+Clawd comes with 13 skins (a bow, a crown, cat ears, a frost body, a halo, headphones, nerd glasses, a party hat, a Santa hat, shades, tired eyes, a top hat, a witch hat). A skin is a plain text file; drop yours in `~/Library/Application Support/Scuttlebar/skins/` and pick its card in Settings → Look:
 
 ```
 ---
@@ -154,7 +154,7 @@ g: #9CA3AF
 - **Transcripts stay local.** Reading `~/.claude/projects` only counts tokens, timestamps and the folder of each project; the text of your conversations is not kept.
 - **It changes nothing it was not asked to.** The one file of Claude Code it ever writes is `settings.json`, only when you change something in the Claude Code tab, and it keeps a backup. `claude update` runs only when you click it.
 - **No self-update.** The original downloads and runs its own new versions; this port does not. Update with Homebrew, download a new release, or pull the code and rebuild; see [Updating](../README.md#updating).
-- **What it stores**, all in your user folders: `~/Library/Application Support/ClaudyUsage/` (the limits history, your presets, your skins), `~/Library/Logs/ClaudyUsage.log` (probe failures; it starts over past 200 KB), the app's preferences (`defaults read dev.julio.claudy-usage`), and `settings.json.clawd-bak` next to Claude Code's settings.
+- **What it stores**, all in your user folders: `~/Library/Application Support/Scuttlebar/` (the limits history, your presets, your skins), `~/Library/Logs/Scuttlebar.log` (probe failures; it starts over past 200 KB), the app's preferences (`defaults read io.github.kaichn.scuttlebar`), and `settings.json.clawd-bak` next to Claude Code's settings.
 
 ## What is new compared with the original
 
@@ -193,7 +193,7 @@ Left out on purpose or not done yet (the full comparison is in [docs/PARITY.md](
 
 ## Troubleshooting
 
-- **The number shows `--` or "no data"** — check that Claude Code is logged in (`claude auth status`). The panel shows why the probe failed under the number, and `~/Library/Logs/ClaudyUsage.log` has the details (**Settings → System → Open log**). A probe that times out is retried in 10 seconds; the last numbers stay on screen, marked *stale*.
+- **The number shows `--` or "no data"** — check that Claude Code is logged in (`claude auth status`). The panel shows why the probe failed under the number, and `~/Library/Logs/Scuttlebar.log` has the details (**Settings → System → Open log**). A probe that times out is retried in 10 seconds; the last numbers stay on screen, marked *stale*.
 - **`/usage` prints a cost summary instead of limits** — the environment is missing `USER`. Launched from Finder the environment is nearly empty; the app sets what `claude` needs. If you run `claude` yourself in a stripped environment, keep `HOME` and `USER`.
 - **The Fable row is missing** — your plan has no separate Fable limit, or `/usage` does not report one.
 - **The chart is nearly empty at first** — the history starts the day you first run the app, and fills in as it runs (the original could rebuild its first week from old probe transcripts; this app never left any). The week view fills up over the first week.
@@ -203,27 +203,27 @@ Left out on purpose or not done yet (the full comparison is in [docs/PARITY.md](
 ## Development
 
 ```sh
-S=$HOME/Library/Caches/claudy-build
+S=$HOME/Library/Caches/scuttlebar-build
 swift build --scratch-path $S
 swift test  --scratch-path $S           # the core's unit tests
-./scripts/bundle.sh                     # builds, signs and installs ~/Applications/ClaudyUsage.app
+./scripts/bundle.sh                     # builds, signs and installs ~/Applications/Scuttlebar.app
 ./scripts/make-icon.sh                  # redraws Resources/AppIcon.icns from the code
 ```
 
-The code is two targets: `ClaudyCore` (no UI: the `/usage` parser, sessions, history, Clawd, the mood machine, the sky, the settings editor) and `ClaudyUsage` (SwiftUI: the menu bar, the card, the settings, the floating widget). Read [CLAUDE.md](../CLAUDE.md) first: the layout, the commands, and the problems that already cost time.
+The code is two targets: `ScuttlebarCore` (no UI: the `/usage` parser, sessions, history, Clawd, the mood machine, the sky, the settings editor) and `Scuttlebar` (SwiftUI: the menu bar, the card, the settings, the floating widget). Read [CLAUDE.md](../CLAUDE.md) first: the layout, the commands, and the problems that already cost time.
 
 Pictures without screen-recording permission, and with made-up data (nothing real on the screen):
 
 ```sh
-export CLAUDY_DEMO=1 CLAUDE_CONFIG_DIR=/tmp/empty CLAUDY_VERSION="$(cat VERSION)" CLAUDY_NO_FLOAT=1
-$S/debug/ClaudyUsage --readme out/        # the panel, the settings, Clawd in eight situations
-$S/debug/ClaudyUsage --float-test out/    # opens the real floating window and captures it
-$S/debug/ClaudyUsage --gifs out/          # the animated GIFs of Clawd (scripted, seeded)
-$S/debug/ClaudyUsage --float-gif out/     # a GIF of the real floating widget inflating, folding, unfolding
-$S/debug/ClaudyUsage --banner out/cover.png docs/images   # the repository's cover image (1280x640)
+export SCUTTLEBAR_DEMO=1 CLAUDE_CONFIG_DIR=/tmp/empty SCUTTLEBAR_VERSION="$(cat VERSION)" SCUTTLEBAR_NO_FLOAT=1
+$S/debug/Scuttlebar --readme out/        # the panel, the settings, Clawd in eight situations
+$S/debug/Scuttlebar --float-test out/    # opens the real floating window and captures it
+$S/debug/Scuttlebar --gifs out/          # the animated GIFs of Clawd (scripted, seeded)
+$S/debug/Scuttlebar --float-gif out/     # a GIF of the real floating widget inflating, folding, unfolding
+$S/debug/Scuttlebar --banner out/cover.png docs/images   # the repository's cover image (1280x640)
 ```
 
-With real use instead of demo data, set `CLAUDY_REDACT=1`: projects, branches, sessions and the e-mail are replaced by stand-ins.
+With real use instead of demo data, set `SCUTTLEBAR_REDACT=1`: projects, branches, sessions and the e-mail are replaced by stand-ins.
 
 Other documents: [ROADMAP.md](../ROADMAP.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [docs/STATUS.md](STATUS.md) (done, next, pushed back), [docs/PARITY.md](PARITY.md) (feature by feature against the original), [docs/CREATING-ART.md](CREATING-ART.md), [docs/PHASE5.md](PHASE5.md).
 

@@ -98,7 +98,7 @@ public enum Wx {
         let u = String(format: "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=%.4f&lon=%.4f", lat, lon)
         guard let url = URL(string: u) else { return nil }
         var req = URLRequest(url: url, timeoutInterval: 20)
-        req.setValue("ClaudyUsage (github.com/juliobianco/claudy-usage-mac)", forHTTPHeaderField: "User-Agent")
+        req.setValue("Scuttlebar (github.com/kaichn/scuttlebar)", forHTTPHeaderField: "User-Agent")
         guard let (data, _) = try? await URLSession.shared.data(for: req) else { return nil }
         return metNoWeather(data)
     }

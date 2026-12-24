@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import ClaudyCore
+import ScuttlebarCore
 
 // The dropdown card. Layout follows widget.xaml; sizes are ~1.15x the Windows ones.
 struct PanelView: View {
@@ -128,7 +128,7 @@ struct PanelView: View {
                 HStack(alignment: .top) {
                     versionView
                     Spacer()
-                    Text("Claudy v\(AppInfo.version)").font(.system(size: 10.5)).foregroundStyle(T.dim)
+                    Text("Scuttlebar v\(AppInfo.version)").font(.system(size: 10.5)).foregroundStyle(T.dim)
                 }
                 .padding(.bottom, 7)
             }
@@ -269,9 +269,9 @@ struct DetailsView: View {
     let model: AppModel
     @AppStorage("period") private var period = "day"
     @Environment(\.openWindow) private var openWindow
-    @State private var heatOpen = ProcessInfo.processInfo.environment["CLAUDY_HEAT"] != nil   // snapshots
-    @State private var openProject: String? = ProcessInfo.processInfo.environment["CLAUDY_PROJECT"]   // snapshots
-    @State private var more = ProcessInfo.processInfo.environment["CLAUDY_MORE"] != nil   // snapshots
+    @State private var heatOpen = ProcessInfo.processInfo.environment["SCUTTLEBAR_HEAT"] != nil   // snapshots
+    @State private var openProject: String? = ProcessInfo.processInfo.environment["SCUTTLEBAR_PROJECT"]   // snapshots
+    @State private var more = ProcessInfo.processInfo.environment["SCUTTLEBAR_MORE"] != nil   // snapshots
 
     private var current: UsagePeriod? { period == "day" ? model.usage?.day : model.usage?.week7 }
 

@@ -1,5 +1,5 @@
 import SwiftUI
-import ClaudyCore
+import ScuttlebarCore
 
 // Colours as the views use them. The theme's own colours come from Prefs (so they change live);
 // the level colours, the sky and Clawd are not themed.

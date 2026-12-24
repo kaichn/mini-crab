@@ -1,5 +1,5 @@
 import SwiftUI
-import ClaudyCore
+import ScuttlebarCore
 
 @MainActor @Observable
 final class AppModel {
@@ -35,7 +35,7 @@ final class AppModel {
 
     init(seed: UInt64? = nil) {
         scene = SceneModel(seed: seed)
-        // Made-up data for screenshots (CLAUDY_DEMO): no polling, so nothing real ever reaches the screen.
+        // Made-up data for screenshots (SCUTTLEBAR_DEMO): no polling, so nothing real ever reaches the screen.
         if DevFlags.demo { loadDemo(); return }
         // The popover only exists while open, so polling lives here, not in a view.
         // Once a minute, every 20 s near a limit (the last percent points are the ones worth watching).
@@ -66,7 +66,7 @@ final class AppModel {
         refreshUsage(); refreshSessions(); refreshStatus(); refreshVersion(); refreshAccount()
         HotKey.model = self; HotKey.apply()
         // The floating widget comes back where it was left.
-        if Prefs.shared.floatOpen, ProcessInfo.processInfo.environment["CLAUDY_NO_FLOAT"] == nil {
+        if Prefs.shared.floatOpen, ProcessInfo.processInfo.environment["SCUTTLEBAR_NO_FLOAT"] == nil {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [self] in FloatingWidget.shared.show(model: self, animated: false) }
         }
     }
@@ -246,7 +246,7 @@ final class AppModel {
                       day: UsagePeriod(requests: 412, sessions: 9, lines: lines24),
                       week7: UsagePeriod(requests: 2861, sessions: 54, lines: lines7))
         usageAt = t
-        if ProcessInfo.processInfo.environment["CLAUDY_DEMO_FAIL"] != nil {     // the warning of a failing read, for screenshots
+        if ProcessInfo.processInfo.environment["SCUTTLEBAR_DEMO_FAIL"] != nil {     // the warning of a failing read, for screenshots
             usageAt = t.addingTimeInterval(-14 * 60); usageFailed = true; usageError = "timed out after 45 s"; failStreak = 3
         }
         sessions = [
@@ -258,7 +258,7 @@ final class AppModel {
                           git: GitInfo(repo: "docs", branch: "fix/typos", worktree: "typos")),
         ]
         status = ClaudeStatus(level: .ok, text: "", detail: [])
-        switch ProcessInfo.processInfo.environment["CLAUDY_DEMO_STATUS"] {         // a bad day, for screenshots
+        switch ProcessInfo.processInfo.environment["SCUTTLEBAR_DEMO_STATUS"] {         // a bad day, for screenshots
         case "others": status = ClaudeStatus(level: .ok, text: "", detail: [], affected: [.init(name: "claude.ai", status: "partial_outage", important: false)])
         case "code": status = ClaudeStatus(level: .minor, text: "Partially Degraded Service", detail: ["Elevated errors in Claude Code"],
                                            affected: [.init(name: "Claude Code", status: "degraded_performance", important: true)])
@@ -290,7 +290,7 @@ final class AppModel {
         history = h
         scene.skySim.weather = Weather(code: 2, temp: 22, wind: 14, sunrise: 6 * 60 + 5, sunset: 18 * 60 + 40, at: t)
         scene.skySim.lat = 38.7; scene.lon = -9.1
-        scene.clock = Calendar.current.date(bySettingHour: Int(ProcessInfo.processInfo.environment["CLAUDY_DEMO_HOUR"] ?? "") ?? 14,
+        scene.clock = Calendar.current.date(bySettingHour: Int(ProcessInfo.processInfo.environment["SCUTTLEBAR_DEMO_HOUR"] ?? "") ?? 14,
                                             minute: 0, second: 0, of: t)
         scene.observe(model: self)
     }
