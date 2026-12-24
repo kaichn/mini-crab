@@ -44,12 +44,12 @@ may run instead, so check the build output first.
 2. `swift test`, `./scripts/bundle.sh`, look at the app.
 3. `./scripts/package.sh` makes `dist/MiniCrab-X.Y.Z-macos.zip` (+ `.sha256`, universal, ad-hoc signed, not notarized).
 4. Commit, `git tag -a vX.Y.Z`, push with the tag, and `gh release create vX.Y.Z --notes-file <the changelog entry> dist/*.zip dist/*.sha256`.
-5. Bump `version` and `sha256` in `Casks/minicrab.rb` of the tap repo `juliobianco/homebrew-tap` (`~/Documents/VSCODE/homebrew-tap`), commit and push.
-Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in the README). Use `MINICRAB_DEMO=1` for made-up data, or `MINICRAB_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture. The cover image is `docs/images/social-preview.png`; it is uploaded by hand in the repo's Settings → Social preview (no API for it).
+Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in the README). Use `MINICRAB_DEMO=1` for made-up data, or `MINICRAB_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture.
 
 ## Project routine
 - The public plan is `ROADMAP.md`; each item links to an issue. Add or close issues as the work moves, and keep `docs/STATUS.md` (the working log) and `CHANGELOG.md` (*Unreleased*) current with every change.
-- The git identity is not configured on this Mac: commit with `git -c user.name=... -c user.email=...` for the project owner, with the Co-Authored-By line. Pull with `--rebase` before pushing (the owner also edits the README on GitHub). Never force-push.
+- Commit with your own git identity. Never force-push.
+- `docs/STATUS.md`, `ROADMAP.md`, `docs/PARITY.md` and `docs/OBSERVABILITY.md` are the history of Claudy Usage, the project this is forked from.
 
 ## Text
 Never hard-code a user-facing string: add the key to `Strings.swift` in both languages (`L.t("key", args)`). The core returns keys and data, the UI words them.

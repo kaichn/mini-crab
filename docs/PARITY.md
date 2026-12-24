@@ -1,3 +1,5 @@
+> History of [Claudy Usage](https://github.com/juliobianco/claudy-usage-mac), which Mini Crab is forked from.
+
 # Parity with the original
 
 Checked on 2026-10-17 against clawd-usage-winwidget v1.11.x (README, `config.json` keys, every `lib/*.ps1` header, CHANGELOG).

@@ -1,3 +1,5 @@
+> History of [Claudy Usage](https://github.com/juliobianco/claudy-usage-mac), which Mini Crab is forked from.
+
 # Status
 
 Plan: `~/.claude/plans/async-sparking-reddy.md` (outside the repo). Updated 2026-10-18. The public plan is `ROADMAP.md`; this file is the working log.

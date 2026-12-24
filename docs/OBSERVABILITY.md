@@ -1,3 +1,5 @@
+> History of [Claudy Usage](https://github.com/juliobianco/claudy-usage-mac), which Mini Crab is forked from.
+
 # Observability: what we measure next
 
 Decided 2026-10-19. Phase 5 (Clawd as an assistant) comes **after** all of this. One item per sitting is fine: each is written to stand alone, and says what it touches so two items never overlap.

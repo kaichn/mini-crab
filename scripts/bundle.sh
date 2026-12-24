@@ -18,6 +18,8 @@ fi
 rm -rf "$APP"
 mkdir -p "$(dirname "$APP")" "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$OUT/MiniCrab" "$APP/Contents/MacOS/MiniCrab"
+# MIT: the notices travel with every copy of the app.
+cp LICENSE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
 # SwiftPM resources (skins): Bundle.module looks for this next to the executable or in Resources.
 cp -R "$OUT/MiniCrab_MiniCrab.bundle" "$APP/Contents/Resources/"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"

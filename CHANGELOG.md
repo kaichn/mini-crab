@@ -1,10 +1,22 @@
 # Changelog
 
-All notable changes to Claudy Usage. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [semantic versioning](https://semver.org). The version of the app is in the [`VERSION`](VERSION) file.
+All notable changes to Mini Crab (entries up to 0.7.2 are from Claudy Usage, which it is forked from). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [semantic versioning](https://semver.org). The version of the app is in the [`VERSION`](VERSION) file.
 
 Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the entry below. For Homebrew, download and source installations, see [Updating](README.md#updating).
 
 ## [Unreleased]
+
+## [0.8.0] - 2026-12-24
+First release as Mini Crab, by Carl Chen.
+### Added
+- Clawd in the menu bar, beside the 5-hour and weekly label. He reacts to Claude Code sessions, wears the chosen skin and types at a keyboard while Claude works.
+- Settings → Menu bar: show or hide him, a bigger size, and animation Still / Calm / Lively. Reduce motion keeps him still.
+- A new app icon.
+### Changed
+- Renamed, with its own bundle id (`io.github.kaichn.minicrab`), data folder and log.
+- Sessions are read every 2 seconds; numbers older than 30 seconds are read again when the panel opens.
+### Fixed
+- Two tests that failed outside the original author's time zone.
 
 ## [0.7.2] - 2026-10-30
 ### Fixed
