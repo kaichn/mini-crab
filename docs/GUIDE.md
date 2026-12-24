@@ -196,7 +196,7 @@ Left out on purpose or not done yet (the full comparison is in [docs/PARITY.md](
 - **Self-update** and the **lookup of your location by IP**, for the reasons in [Privacy](#privacy-and-security).
 - Russian and French (the original has them); Portuguese and English are here.
 - **Not yet exercised by hand:** dragging the floating widget and the click that folds the bubble, *Launch at login*, and typing a fixed place in Settings. They are built and checked as far as the screen captures show, but treat them as new.
-- The download is not notarized (no Apple Developer ID), so macOS asks you to allow it once: see [Install](../README.md#install).
+- The download is signed with a Developer ID and notarized by Apple: see [Install](../README.md#install).
 
 ## Troubleshooting
 

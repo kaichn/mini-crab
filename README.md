@@ -17,11 +17,13 @@ Needs macOS 14+ and Claude Code logged in.
 **Homebrew:**
 
 ```sh
-brew trust --cask kaichn/tap/mini-crab
+brew trust --cask kaichn/tap/mini-crab   # Homebrew asks this for taps outside its own
 brew install --cask kaichn/tap/mini-crab
 ```
 
-**Download:** or get the zip from the [latest release](https://github.com/kaichn/mini-crab/releases/latest), unzip it and move **Mini Crab** to Applications. The app is not notarized, so the first time macOS blocks it: open **System Settings → Privacy & Security** and choose **Open Anyway**.
+To update: `brew upgrade --cask mini-crab`.
+
+**Download:** or get the zip from the [latest release](https://github.com/kaichn/mini-crab/releases/latest), unzip it and move **Mini Crab** to Applications. It is signed and notarized by Apple, so it opens like any other app.
 
 **Or build it** (needs Xcode or its command line tools):
 
