@@ -36,29 +36,33 @@ final class ClawdTests: XCTestCase {
         XCTAssertEqual(m.step(areaWidth: 200, mouseLook: nil).mood, "dead")
     }
 
-    func testWorkingWithoutRoomStepsOnTheSpot() {
+    private func working() -> Mascot {
         let m = Mascot(seed: 1, entrance: false)
         var i = MascotInput(); i.sessions = 1; i.busy = 1; m.observe(i)
-        var feet = Set<String>()
-        for _ in 0..<20 {
-            let o = m.step(areaWidth: Mascot.width, mouseLook: nil)
-            XCTAssertEqual(o.x, 0)
-            feet.insert(o.frame.feet)
-        }
-        XCTAssertTrue(feet.isSuperset(of: ["left", "right"]))
-        // Idle in the same spot: he stands still.
-        i.busy = 0
-        let still = Mascot(seed: 1, entrance: false); still.observe(i)
-        XCTAssertEqual(still.step(areaWidth: Mascot.width, mouseLook: nil).frame.feet, "both")
+        return m
+    }
+
+    func testMenuBarClawdTypesWhileWorking() {
+        let m = working()
+        let a = m.barPicture(.lively).frame, b = m.barPicture(.lively).frame
+        XCTAssertNotEqual(a.arms, b.arms)          // consecutive pictures: the other hand
+        XCTAssertNotEqual(a.kb, b.kb)
+        XCTAssertEqual(Clawd.pixels(a).lit.count, 1)
+        XCTAssertTrue(Clawd.pixels(a).kbd.allSatisfy { $0.y + $0.h <= 10 })     // the bar shows rows 0..9
+        XCTAssertTrue(Clawd.pixels(ClawdFrame()).kbd.isEmpty)
+        // Calm rests between bursts; still never moves.
+        let calm = working()
+        XCTAssertLessThan(Set((0..<10).map { _ in calm.barPicture(.calm).frame.kb }).count, 6)
+        let still = working()
+        XCTAssertEqual(still.barPicture(.still).frame, still.barPicture(.still).frame)
     }
 
     func testMenuBarSamplingShowsTheFinishedJump() {
-        let m = Mascot(seed: 1, entrance: false)
-        var i = MascotInput(); i.sessions = 1; i.busy = 1; m.observe(i)
-        i.busy = 0; m.observe(i)
-        var o = MascotOut()
-        for _ in 0..<Mascot.barTicks { o = m.step(areaWidth: Mascot.width, mouseLook: nil) }
-        XCTAssertEqual(o.frame.arms, "up")
+        for motion in [BarMotion.calm, .lively] {
+            let m = working()
+            var i = MascotInput(); i.sessions = 1; m.observe(i)
+            XCTAssertTrue((0..<3).contains { _ in m.barPicture(motion).frame.arms == "up" }, "\(motion)")
+        }
     }
 
     func testSkinParse() throws {

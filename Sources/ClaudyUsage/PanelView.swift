@@ -70,7 +70,7 @@ struct PanelView: View {
         VStack(alignment: .leading, spacing: 4) {
             HeroView(scene: model.scene, model: model)
                 .help(prefs.showSky ? model.skyTip : "")
-                .background(WindowVisibility { $0 ? model.scene.start() : model.scene.stop() })
+                .background(WindowVisibility { if $0 { model.scene.start(); model.refreshIfOld() } else { model.scene.stop() } })
             ProgressBar(percent: model.usage?.session?.percent, height: 7, color: model.usage?.session.map { T.level($0.percent) } ?? T.ok)
         }
     }
@@ -507,6 +507,14 @@ struct MoreMenu: View {
                 if on { let from = NSApp.keyWindow?.frame; FloatingWidget.shared.show(model: model, from: from); NSApp.keyWindow?.close() }
                 else { FloatingWidget.shared.hide() }
             }))
+            Menu(L.t("show.barClawd")) {
+                @Bindable var prefs = Prefs.shared
+                Toggle(L.t("show.barClawd"), isOn: $prefs.menuBarClawd)
+                Toggle(L.t("bar.large"), isOn: $prefs.barLarge)
+                Picker(L.t("bar.motion"), selection: $prefs.barMotion) {
+                    ForEach(BarMotion.allCases, id: \.self) { Text(L.t("motion." + $0.rawValue)).tag($0.rawValue) }
+                }
+            }
             Toggle(L.t("menu.launch"), isOn: Binding(get: { login }, set: { LoginItem.set($0); login = LoginItem.isOn }))
             Divider()
             Button(L.t("menu.quit")) { NSApp.terminate(nil) }

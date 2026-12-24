@@ -43,7 +43,7 @@ final class AppModel {
             let hot = max(usage?.session?.percent ?? 0, usage?.week?.percent ?? 0) >= 90
             if hot || Date().timeIntervalSince(usageAt ?? .distantPast) >= 55 { refreshUsage() }
         }
-        every(5) { [self] in refreshSessions() }
+        every(2) { [self] in refreshSessions() }
         every(120) { [self] in refreshStatus() }
         every(3600) { [self] in refreshVersion() }
         every(600) { [self] in refreshAccount() }
@@ -76,6 +76,11 @@ final class AppModel {
         t.tolerance = s * 0.1   // lets macOS batch the wakeups
         RunLoop.main.add(t, forMode: .common)
         timers.append(t)
+    }
+
+    /// On opening the panel: numbers older than half a minute are read again.
+    func refreshIfOld() {
+        if !DevFlags.demo, !DevFlags.offscreen, Date().timeIntervalSince(usageAt ?? .distantPast) > 30 { refreshUsage() }
     }
 
     private var probing = false

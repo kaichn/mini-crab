@@ -22,6 +22,7 @@ public struct ClawdFrame: Equatable, Sendable {
     public var facing = ""
     public var poof = "", shadow = ""
     public var dig = 0, spray = 0
+    public var kb = -1          // typing: a keyboard over his feet with this key lit (-1: no keyboard)
     public init() {}
 }
 
@@ -39,6 +40,7 @@ public struct Skin: Equatable, Sendable {
 public struct ClawdPixels: Sendable {
     public var body: [PRect] = [], eyes: [PRect] = [], fx: [PRect] = [], sand: [PRect] = []
     public var acc: [[PRect]] = []
+    public var kbd: [PRect] = [], keys: [PRect] = [], lit: [PRect] = []
 }
 
 public enum Clawd {
@@ -197,7 +199,28 @@ public enum Clawd {
                 out.sand.append(PRect(Wd - 0.8 + sx, sy, 0.8, 0.8))
             }
         }
+        // The keyboard covers his legs; the hand that is down has its key lit.
+        if f.kb >= 0 {
+            out.kbd = [PRect(0, 8, 18, 2)]
+            out.keys = typingKeys
+            out.lit = [typingKeys[f.kb % typingKeys.count]]
+        }
         return out
+    }
+
+    // MARK: typing (the menu bar, where there is no room to run)
+    // Key layout and hand order adapted from fl03er/clawd-usage-mac (MIT, see THIRD_PARTY_NOTICES.md).
+    /// Eight keys over a space bar. 0-3 are on his left, 4-7 on his right.
+    static let typingKeys = [1.0, 3, 5, 7, 10, 12, 14, 16].map { PRect($0, 8, 1, 1) } + [PRect(5, 9, 8, 1)]
+
+    /// One keystroke per call number: the hands take turns and the eyes stay on the keys, with a glance up now and then.
+    public static func typing(_ stroke: Int) -> ClawdFrame {
+        var f = ClawdFrame()
+        let left = stroke % 2 == 0
+        f.arms = left ? "right" : "left"          // "right" has the left arm down
+        f.kb = (left ? [2, 0, 3, 1] : [5, 7, 4, 6])[(stroke / 2) % 4]
+        f.eyes = stroke % 16 >= 14 ? "open" : "focus"
+        return f
     }
 
     // MARK: sequences (frame = 60 ms)

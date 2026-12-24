@@ -88,7 +88,7 @@ struct MenuBarLabel: View {
     var body: some View {
         // The bitmap is drawn by an ImageRenderer, outside this view's tracking: touch what it uses, so a change redraws the label.
         let p = Prefs.shared
-        _ = (p.warnPercent, p.critPercent, p.barStyle, p.barResets, MenuBarTone.shared.light, p.menuBarClawd, p.skin, model.scene.barClawd)
+        _ = (p.warnPercent, p.critPercent, p.barStyle, p.barResets, MenuBarTone.shared.light, p.menuBarClawd, p.barLarge, p.skin, model.scene.barClawd)
         return Image(nsImage: render())
     }
 
@@ -100,7 +100,8 @@ struct MenuBarLabel: View {
                  stale: model.stale, style: Prefs.shared.barStyle,
                  resets: Prefs.shared.barResets ? (resetText(model.usage?.session?.reset, "HH:mm"), resetText(model.usage?.week?.reset, "EEE HH:mm")) : nil,
                  waiting: model.alertWaiting, celebrating: model.alertCelebrating, tick: model.alertTick, light: MenuBarTone.shared.light,
-                 clawd: Prefs.shared.menuBarClawd ? (model.scene.barClawd, model.scene.skin) : nil)
+                 clawd: Prefs.shared.menuBarClawd ? (model.scene.barClawd, model.scene.skin) : nil,
+                 largeClawd: Prefs.shared.barLarge)
     }
 
     @MainActor private func render() -> NSImage {
@@ -146,6 +147,7 @@ struct MiniBars: View {
     var tick = 0
     var light = false            // light menu bar: dark ink and deeper greens, the pale ones vanish
     var clawd: (pose: BarClawd, skin: Skin)?
+    var largeClawd = true
 
     private var ink: Color { light ? .black : .white }
     private func level(_ pct: Int) -> Color {
@@ -159,7 +161,7 @@ struct MiniBars: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            if let clawd { TinyClawd(pose: clawd.pose, skin: clawd.skin) }
+            if let clawd { TinyClawd(pose: clawd.pose, skin: clawd.skin, large: largeClawd) }
             if waiting {
                 Text("?").font(.system(size: 9, weight: .heavy, design: .rounded)).foregroundStyle(Color.black.opacity(0.85))
                     .frame(width: 13, height: 13).background(Circle().fill(T.warn))
@@ -173,7 +175,7 @@ struct MiniBars: View {
             .overlay { if celebrating { Confetti(tick: tick) } }
         }
         .padding(.horizontal, 1)
-        .frame(height: 18)
+        .frame(height: clawd != nil && largeClawd ? TinyClawd.tall : 18)
     }
 
     private func row(_ label: String, _ pct: Int?, _ reset: String?) -> some View {
@@ -205,18 +207,23 @@ struct MiniBars: View {
     }
 }
 
-/// Clawd at one point per pixel, so he stays sharp. His lower two rows are empty while standing, so he sinks by them
-/// and hats get 8 pt above the head.
+/// Clawd beside the bars. His lower two rows are empty while standing, so he sinks by them.
 struct TinyClawd: View {
+    static let tall: CGFloat = 26            // fits a 30 pt menu bar; 7 rows of hat above a 1.5 pt Clawd
     let pose: BarClawd
     let skin: Skin
+    var large = true
 
     var body: some View {
+        // 1.5 pt is 3 device pixels on a 2x screen, so he stays sharp.
+        let hat = CGFloat(skin.layers.flatMap(\.px).map { -$0[1] }.max() ?? 0)
+        let height = large ? Self.tall : 18
+        let unit: CGFloat = large ? 1.5 : 1
         Canvas { ctx, size in
+            ctx.scaleBy(x: unit, y: unit)
             let px = Clawd.pixels(pose.frame, skin: skin)
-            let room = size.height - CGFloat(Clawd.H) + 2
+            let room = size.height / unit - CGFloat(Clawd.H) + 2
             // A tall hat leaves less room to hop: he jumps lower rather than losing its tip.
-            let hat = CGFloat(skin.layers.flatMap(\.px).map { -$0[1] }.max() ?? 0)
             let top = room - min(pose.lift, max(0, room - hat))
             func fill(_ rects: [PRect], _ color: Color) {
                 var p = Path()
@@ -228,7 +235,11 @@ struct TinyClawd: View {
             fill(px.fx, Color(hex: 0x6B7280))
             fill(px.sand, Color(hex: 0xB8955E))
             for (i, rects) in px.acc.enumerated() where i < skin.layers.count { fill(rects, Color(hexString: skin.layers[i].color)) }
+            // Mid grey reads on light and dark menu bars alike.
+            fill(px.kbd, Color(hex: 0x6B7280))
+            fill(px.keys, Color(hex: 0xE5E7EB))
+            fill(px.lit, Color(hex: 0xFACC15))
         }
-        .frame(width: CGFloat(Clawd.W), height: 18)
+        .frame(width: CGFloat(Clawd.W) * unit, height: height)
     }
 }

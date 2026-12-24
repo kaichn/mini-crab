@@ -182,6 +182,17 @@ struct BarTab: View {
             }
             SwitchRow(label: L.t("show.resets"), hint: L.t("show.resets.hint"), isOn: $prefs.barResets)
             SwitchRow(label: L.t("show.barClawd"), isOn: $prefs.menuBarClawd)
+            if prefs.menuBarClawd {
+                SwitchRow(label: L.t("bar.large"), isOn: $prefs.barLarge)
+                HStack(spacing: 8) {
+                    Text(L.t("bar.motion")).font(.system(size: 12)).foregroundStyle(T.text2)
+                    Spacer()
+                    ForEach(BarMotion.allCases, id: \.self) { m in
+                        Chip(text: L.t("motion." + m.rawValue), selected: prefs.barMotion == m.rawValue) { prefs.barMotion = m.rawValue }
+                    }
+                }
+                Text(L.t("bar.motion.hint")).font(.system(size: 11)).foregroundStyle(T.dim)
+            }
         }
         group(L.t("set.show")) {
             SwitchRow(label: L.t("show.clawd"), isOn: $prefs.showClawd)

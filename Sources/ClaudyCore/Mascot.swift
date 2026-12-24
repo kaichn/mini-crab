@@ -41,6 +41,16 @@ struct SplitMix {
     }
 }
 
+/// How animated the menu bar Clawd is. Each picture makes macOS copy the menu bar item, so fewer is cheaper.
+public enum BarMotion: String, CaseIterable, Sendable {
+    case still, calm, lively
+    /// Seconds between pictures; nil: no timer.
+    public var interval: Double? { self == .still ? nil : self == .calm ? 0.5 : 0.2 }
+    /// Animation ticks per picture. A jump repeats every 6, so 6 would only ever show him at rest.
+    /// Still runs past any move to the resting pose of the mood.
+    public var ticks: Int { self == .still ? 80 : self == .calm ? 5 : 2 }
+}
+
 public struct MascotInput: Sendable {
     public var busy = 0, waiting = 0, sessions = 0
     public var sessionPct: Int?
@@ -72,8 +82,6 @@ public final class Mascot {
     public static let px = 2.0, py = 2.2
     public static let sink = 2 * py
     static let burrowDig = 4
-    /// Ticks per menu bar picture. A jump repeats every 6, so 6 would only ever show him at rest.
-    public static let barTicks = 5
 
     public var rnd: Rand
     var x = -1.0, dir = 1.0
@@ -93,6 +101,7 @@ public final class Mascot {
     var pct: Int?
     var buried = false
     var confetti: [(x: Double, y: Double, v: Double, d: Double)] = []
+    var stroke = 0, pictures = 0
 
     public init(seed: UInt64? = nil, entrance: Bool = true) {
         rnd = Rand(seed: seed)
@@ -158,6 +167,21 @@ public final class Mascot {
             if let lr = lastReset, r > lr, let lp = lastPct, let p, p < lp { start("celebrate") }
             lastReset = r; lastPct = p
         }
+    }
+
+    /// One menu bar picture: he stands in place, and types while Claude works.
+    public func barPicture(_ motion: BarMotion) -> MascotOut {
+        var o = MascotOut()
+        for _ in 0..<motion.ticks { o = step(areaWidth: Mascot.width, mouseLook: nil) }
+        if o.mood == "work" && act == nil {
+            // Keystrokes are counted per picture, not per tick: sampled ticks would skip hands.
+            o.frame = Clawd.typing(stroke)
+            o.lift = 0
+            // Calm types 2 s and rests 3 s; an unchanged picture costs nothing.
+            if motion == .lively || (motion == .calm && pictures % 10 < 4) { stroke += 1 }
+            pictures += 1
+        }
+        return o
     }
 
     /// One animation tick. `areaWidth` is the roaming area in original units; `mouseLook` is -1/0/1 or nil.
@@ -251,14 +275,7 @@ public final class Mascot {
                     look = (tick / 5) % 2 == 1 ? -1 : 1      // limit running out: eyes dart nervously
                 } else if let ml = mouseLook { look = ml }
                 f.look = look
-                if mood == "work" {
-                    f.eyes = "focus"
-                    // No room to run (the menu bar): he steps on the spot, or he would look idle.
-                    if span == 0 {
-                        f.feet = (tick / 2) % 2 == 1 ? "left" : "right"
-                        if f.feet == "left" && perky { lift = 1 }
-                    }
-                }
+                if mood == "work" { f.eyes = "focus" }
                 if act == nil {
                     if tier.hop > 0 && rnd.int(tier.hop) == 0 { start("jump") }
                     if tier.yawn > 0 && rnd.int(tier.yawn) == 0 { start("yawn") }

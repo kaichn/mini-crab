@@ -59,6 +59,7 @@ final class SceneModel {
     var barClawd = BarClawd()
     @ObservationIgnored private let barMascot = Mascot(entrance: false)
     @ObservationIgnored private var barTimer: Timer?
+    @ObservationIgnored private var barTimerMotion = BarMotion.still
     @ObservationIgnored let skySim: Sky
     @ObservationIgnored var lon: Double?
     @ObservationIgnored var city: String? = UserDefaults.standard.string(forKey: "lastCity")
@@ -109,33 +110,31 @@ final class SceneModel {
         i.sessionReset = model.usage?.session?.reset
         clawd.observe(i)
         barMascot.observe(i)
-        if Prefs.shared.motionOff { settleBarClawd() }
+        if barWanted == .still { drawBarClawd(.still) }
     }
 
     func celebrate() { clawd.celebrate(); barMascot.celebrate() }
 
-    /// Called twice a second by the model: the timer exists only while he is shown and may move.
-    func syncBarClawd() {
-        let animate = Prefs.shared.menuBarClawd && !Prefs.shared.motionOff
-        if animate, barTimer == nil {
-            let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.stepBarClawd(Mascot.barTicks) } }
-            t.tolerance = 0.05
-            RunLoop.main.add(t, forMode: .common)
-            barTimer = t
-        } else if !animate, barTimer != nil {
-            barTimer?.invalidate(); barTimer = nil
-            settleBarClawd()
-        }
+    /// The chosen level; "Reduce motion" (here or in the system) always means still.
+    private var barWanted: BarMotion {
+        Prefs.shared.motionOff ? .still : BarMotion(rawValue: Prefs.shared.barMotion) ?? .calm
     }
 
-    /// Reduced motion: run past any move, then show the still pose of the current mood.
-    private func settleBarClawd() { stepBarClawd(80) }
+    /// Called twice a second by the model: the timer exists only while he is shown and may move.
+    func syncBarClawd() {
+        let motion = Prefs.shared.menuBarClawd ? barWanted : .still
+        guard motion != barTimerMotion else { return }
+        barTimer?.invalidate(); barTimer = nil
+        barTimerMotion = motion
+        guard let every = motion.interval else { drawBarClawd(.still); return }
+        let t = Timer(timeInterval: every, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.drawBarClawd(motion) } }
+        t.tolerance = every * 0.1
+        RunLoop.main.add(t, forMode: .common)
+        barTimer = t
+    }
 
-    /// A few ticks per wake keep his moves near the panel's speed at 2 pictures a second: macOS copies the menu bar item
-    /// on every change, and that costs far more than drawing him.
-    private func stepBarClawd(_ ticks: Int) {
-        var o = MascotOut()
-        for _ in 0..<ticks { o = barMascot.step(areaWidth: Mascot.width, mouseLook: nil) }
+    private func drawBarClawd(_ motion: BarMotion) {
+        let o = barMascot.barPicture(motion)
         let next = BarClawd(frame: o.frame, lift: o.lift.rounded())
         if next != barClawd { barClawd = next }
     }
