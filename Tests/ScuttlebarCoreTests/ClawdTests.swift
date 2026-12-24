@@ -75,8 +75,11 @@ final class ClawdTests: XCTestCase {
     func testSunCalcIsPlausibleForSaoPaulo() {
         let d = Calendar.current.date(from: DateComponents(year: 2026, month: 10, day: 17, hour: 12))!
         let s = Wx.sunCalc(lat: -23.55, lon: -46.63, now: d)
-        XCTAssertEqual(s.sr / 60, 5.5, accuracy: 1.2)     // ~5:40 local (DST aside)
-        XCTAssertEqual(s.ss / 60, 18.2, accuracy: 1.2)
+        // sunCalc answers in this computer's time: compare in UTC, so the test passes in any zone.
+        let zone = Double(TimeZone.current.secondsFromGMT(for: d)) / 3600
+        func utc(_ minutes: Double) -> Double { (minutes / 60 - zone + 24).truncatingRemainder(dividingBy: 24) }
+        XCTAssertEqual(utc(s.sr), 8.5, accuracy: 1.2)     // ~5:40 in São Paulo
+        XCTAssertEqual(utc(s.ss), 21.2, accuracy: 1.2)
     }
 
     func testMoonAgeInRange() {
