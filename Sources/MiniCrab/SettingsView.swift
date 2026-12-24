@@ -209,9 +209,9 @@ struct BarTab: View {
         group(L.t("alerts.title")) {
             SwitchRow(label: L.t("alerts.reduce"), hint: L.t("alerts.reduce.hint"), isOn: $prefs.reduceMotion)
             SwitchRow(label: L.t("alerts.animate"), hint: L.t("alerts.animate.hint"), isOn: $prefs.alertsAnimate)
-            SwitchRow(label: L.t("alerts.notifyWaiting"), isOn: Binding(get: { prefs.alertsNotifyWaiting }, set: { prefs.alertsNotifyWaiting = $0; if $0 { Notifier.authorize() } }))
-            SwitchRow(label: L.t("alerts.notifyPace"), isOn: Binding(get: { prefs.alertsNotifyPace }, set: { prefs.alertsNotifyPace = $0; if $0 { Notifier.authorize() } }))
-            SwitchRow(label: L.t("alerts.notifyReset"), isOn: Binding(get: { prefs.alertsNotifyReset }, set: { prefs.alertsNotifyReset = $0; if $0 { Notifier.authorize() } }))
+            SwitchRow(label: L.t("alerts.notifyWaiting"), isOn: $prefs.alertsNotifyWaiting)
+            SwitchRow(label: L.t("alerts.notifyPace"), isOn: $prefs.alertsNotifyPace)
+            SwitchRow(label: L.t("alerts.notifyReset"), isOn: $prefs.alertsNotifyReset)
             HStack(spacing: 8) {
                 ActionButton(text: L.t("alerts.previewWaiting"), systemImage: "questionmark.circle") { model.previewAlert(waiting: true) }
                 ActionButton(text: L.t("alerts.previewReset"), systemImage: "sparkles") { model.previewAlert(waiting: false) }

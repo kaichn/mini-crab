@@ -1,22 +1,66 @@
 import SwiftUI
-import UserNotifications
+import AppKit
 import MiniCrabCore
 
 // What the app does to get your attention: a session that waits for you, a limit that starts over.
 // The state lives in AppModel (alertWaiting, alertCelebrating, alertTick); these are the pieces that draw it.
 
-enum Notifier {
-    private static var available: Bool { Bundle.main.bundleIdentifier != nil }       // not when run unbundled (dev tools)
+/// Our own black card instead of a system notification, which cannot be styled.
+/// It does not know about Focus and leaves nothing in Notification Center.
+@MainActor enum Notifier {
+    private static var panel: NSPanel?
+    private static var closing: DispatchWorkItem?
 
-    static func authorize() {
-        guard available else { return }
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+    // shortcut: one card at a time, a newer one replaces it; stack them if two at once ever gets lost.
+    static func post(_ title: String, _ body: String) {
+        guard !DevFlags.offscreen else { return }
+        close()
+        let host = NSHostingView(rootView: Toast(title: title.prefix(1).uppercased() + title.dropFirst(), message: body))
+        let size = host.fittingSize
+        let p = NSPanel(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        p.level = .statusBar
+        p.isOpaque = false
+        p.backgroundColor = .clear
+        p.hidesOnDeactivate = false
+        p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+        p.contentView = host
+        if let screen = NSScreen.main?.visibleFrame { p.setFrameOrigin(NSPoint(x: screen.maxX - size.width - 12, y: screen.maxY - size.height - 10)) }
+        p.orderFrontRegardless()
+        panel = p
+        NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
+                             userInfo: [.announcement: "\(title). \(body)", .priority: NSAccessibilityPriorityLevel.high.rawValue])
+        let work = DispatchWorkItem { MainActor.assumeIsolated { close() } }
+        closing = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6, execute: work)
     }
 
-    static func post(_ title: String, _ body: String) {
-        guard available else { return }
-        let c = UNMutableNotificationContent(); c.title = title; c.body = body
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil))
+    static func close() {
+        closing?.cancel()
+        panel?.orderOut(nil); panel = nil
+    }
+}
+
+/// Black card, the app's type and Clawd in the chosen skin. A click puts it away.
+struct Toast: View {
+    let title: String
+    let message: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            TinyClawd(pose: BarClawd(), skin: Skins.current())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(hex: 0xF4F4F5))
+                if !message.isEmpty { Text(message).font(.system(size: 11.5)).foregroundStyle(Color(hex: 0xA5A5AC)) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 11)
+        .frame(width: 300)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.black))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.12), lineWidth: 1))
+        .contentShape(Rectangle())
+        .onTapGesture { Notifier.close() }
     }
 }
 

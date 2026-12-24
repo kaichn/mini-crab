@@ -12,6 +12,7 @@ First release as Mini Crab, by Carl Chen.
 - Clawd in the menu bar, beside the 5-hour and weekly label. He reacts to Claude Code sessions, wears the chosen skin and types at a keyboard while Claude works.
 - Settings → Menu bar: show or hide him, a bigger size, and animation Still / Calm / Lively. Reduce motion keeps him still.
 - A new app icon.
+- Notifications are Mini Crab's own black cards instead of system ones, so Focus does not silence them.
 ### Changed
 - Renamed, with its own bundle id (`io.github.kaichn.minicrab`), data folder and log.
 - Sessions are read every 2 seconds; numbers older than 30 seconds are read again when the panel opens.

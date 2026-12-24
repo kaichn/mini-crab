@@ -62,7 +62,6 @@ final class AppModel {
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { DispatchQueue.main.asyncAfter(deadline: .now() + 5) { self?.refreshUsage(); self?.refreshStatus() } }
         }
-        if Prefs.shared.alertsNotifyPace { Notifier.authorize() }     // on by default: ask once, at the first start
         refreshUsage(); refreshSessions(); refreshStatus(); refreshVersion(); refreshAccount()
         HotKey.model = self; HotKey.apply()
         // The floating widget comes back where it was left.
@@ -225,8 +224,8 @@ final class AppModel {
 
     /// Settings → "Preview": shows an alert for a few seconds without touching the real numbers.
     func previewAlert(waiting: Bool) {
-        if waiting { previewWaitingUntil = Date().addingTimeInterval(8) }
-        else { celebrate(ResetEvent(window: .session, early: false), notify: false) }
+        if waiting { previewWaitingUntil = Date().addingTimeInterval(8); Notifier.post(L.t("notify.waiting"), "web-app · main") }
+        else { celebrate(ResetEvent(window: .session, early: false), notify: false); Notifier.post(L.t("alert.reset"), L.t("notify.session")) }
     }
 
     // MARK: demo data (screenshots)
