@@ -109,13 +109,21 @@ struct LookTab: View {
             }
         }
         group(L.t("set.appIcon")) {
+            HStack(spacing: 8) {
+                ForEach([true, false], id: \.self) { on in
+                    Chip(text: L.t(on ? "icon.keyboard" : "icon.plain"), selected: prefs.appIconKeyboard == on) {
+                        prefs.appIconKeyboard = on
+                        AppIcon.apply()
+                    }
+                }
+            }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
                 ForEach(IconStyle.all) { s in
                     card(name: L.t("icon." + s.id), selected: prefs.appIcon == s.id) {
-                        IconView(style: s).frame(width: 52, height: 52)
+                        IconView(style: s, keyboard: prefs.appIconKeyboard).frame(width: 52, height: 52)
                     } action: {
                         prefs.appIcon = s.id
-                        AppIcon.apply(s.id)
+                        AppIcon.apply()
                     }
                 }
             }

@@ -102,9 +102,11 @@ enum Snapshot {
                 write(SettingsView(model: model, tab: tab, scrolls: false), "\(dir)/settings-\(tab).png")
             }
             write(VStack(spacing: 8) {
-                ForEach([0, 4], id: \.self) { from in
-                    HStack(spacing: 8) {
-                        ForEach(IconStyle.all[from..<from + 4]) { IconView(style: $0).frame(width: 120, height: 120) }
+                ForEach([true, false], id: \.self) { keyboard in
+                    ForEach([0, 4], id: \.self) { from in
+                        HStack(spacing: 8) {
+                            ForEach(IconStyle.all[from..<from + 4]) { IconView(style: $0, keyboard: keyboard).frame(width: 120, height: 120) }
+                        }
                     }
                 }
             }, "\(dir)/icons.png")

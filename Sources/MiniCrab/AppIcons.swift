@@ -28,6 +28,7 @@ struct IconStyle: Identifiable {
 /// The app icon: Clawd at his keyboard on a rounded card. `classic` is also what `--icon` turns into AppIcon.icns.
 struct IconView: View {
     var style = IconStyle.all[0]
+    var keyboard = true
 
     var body: some View {
         let skin = style.skin.flatMap { id in Skins.all().first { $0.id == id } }
@@ -40,8 +41,9 @@ struct IconView: View {
             face.eyes = style.eyes
             let px = Clawd.pixels(face, skin: skin ?? .classic), typing = Clawd.pixels(Clawd.typing(0))
             let top = style.terminal ? -6 : skin == nil ? -3 : min(0, px.acc.joined().map(\.y).min() ?? 0)
-            let u = min(w * 0.66 / 18, w * 0.72 / (14 - top))       // one pixel; smaller under a tall hat
-            let ox = (w - 18 * u) / 2, oy = (w - (14 - top) * u) / 2 - top * u     // hat to keyboard, centred
+            let bottom: Double = keyboard ? 14 : 10                // under the keyboard, or under his feet
+            let u = min(w * 0.66 / 18, w * 0.72 / (bottom - top))       // one pixel; smaller under a tall hat
+            let ox = (w - 18 * u) / 2, oy = (w - (bottom - top) * u) / 2 - top * u     // hat to the bottom, centred
             func f(_ r: [PRect], _ c: Color, down: Double = 0) {
                 var p = Path()
                 for q in r { p.addRect(CGRect(x: ox + q.x * u, y: oy + (q.y + down) * u, width: q.w * u, height: q.h * u)) }
@@ -69,6 +71,7 @@ struct IconView: View {
                 f([PRect(12, -2.5, 5, 0.75), PRect(12, -1.25, 5, 0.75)], Color(hex: 0x5B5D63))
                 f([PRect(12, -2.5, 3, 0.75), PRect(12, -1.25, 2, 0.75)], Color(hex: 0x4ADE80))
             }
+            guard keyboard else { return }
             // Two rows lower than in the menu bar, so his legs show: they are half of what makes him Clawd.
             f(typing.kbd, Color(hex: style.terminal ? 0x2A2D35 : 0x37474F), down: 2)
             f(typing.keys, Color(hex: style.terminal ? 0x2F9E5B : 0x90A4AE), down: 2)
@@ -79,13 +82,17 @@ struct IconView: View {
 
 @MainActor
 enum AppIcon {
-    /// Puts the chosen icon on the app in Finder and on its own windows; `classic` restores the built-in one.
+    /// The built-in icon needs nothing put on the app.
+    static var isBuiltIn: Bool { Prefs.shared.appIcon == "classic" && Prefs.shared.appIconKeyboard }
+
+    /// Puts the chosen icon on the app in Finder and on its own windows; the built-in one is restored by removing it.
     /// An update replaces the app and with it the custom icon, so this also runs at launch.
-    static func apply(_ id: String) {
+    static func apply() {
         guard Bundle.main.bundlePath.hasSuffix(".app") else { return }
         var image: NSImage?
-        if id != "classic" {
-            let r = ImageRenderer(content: IconView(style: .named(id)).frame(width: 1024, height: 1024))
+        if !isBuiltIn {
+            let view = IconView(style: .named(Prefs.shared.appIcon), keyboard: Prefs.shared.appIconKeyboard)
+            let r = ImageRenderer(content: view.frame(width: 1024, height: 1024))
             r.scale = 1
             image = r.nsImage
         }

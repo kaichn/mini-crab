@@ -35,7 +35,7 @@ Click the menu bar item and a card drops down.
 
 ## App icon
 
-**Settings → Look → App icon** has eight choices. The chosen one is put on the app in Finder and set again after an update. Choose **Classic** to remove it.
+**Settings → Look → App icon** has eight choices, each with or without the keyboard. The chosen one is put on the app in Finder and set again after an update. Choose **Classic** to remove it.
 
 ## Desktop widgets
 

@@ -22,9 +22,9 @@ Made-up demo data.
 
 ## App icons
 
-Eight to choose from in **Settings → Look**.
+Eight to choose from in **Settings → Look**, each with or without the keyboard.
 
-<img src="docs/images/icons.png" width="520" alt="Eight app icons: Classic, Music, Party, Holidays, Cool, Royal, Sleepy and Code">
+<img src="docs/images/icons.png" width="520" alt="Eight app icons: Classic, Music, Party, Holidays, Cool, Royal, Sleepy and Code, with and without keyboard">
 
 ## Install
 

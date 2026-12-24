@@ -10,7 +10,7 @@ Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the en
 ### Changed
 - The download is signed with a Developer ID and notarized by Apple: it opens without **Open Anyway**.
 ### Added
-- Eight app icons to choose from in Settings → Look, each with its own face, item and colours. The default now winks.
+- Eight app icons to choose from in Settings → Look, each with its own face, item and colours, with or without the keyboard. The default now winks.
 - Hover the limits chart to see the running API cost up to that time.
 - Desktop and Notification Center widgets (small and medium) with Clawd, the 5-hour number and both bars.
 
