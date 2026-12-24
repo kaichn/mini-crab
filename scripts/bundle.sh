@@ -63,6 +63,8 @@ PLIST
 # A stable identity lets macOS remember permissions across rebuilds; an ad-hoc signature changes with every build.
 # SIGN_ID=- forces ad-hoc (package.sh does: a certificate would put its owner's name into the download).
 SIGN_ID=${SIGN_ID:-$(security find-identity -v -p codesigning | awk '/"Apple Development:/ {print $2; exit}')}
-codesign --force -s "${SIGN_ID:--}" --entitlements Resources/widget.entitlements "$EXT"
-codesign --force -s "${SIGN_ID:--}" "$APP"
+# NOTARIZE=1 (package.sh) adds what Apple's notary service requires: the hardened runtime and a timestamp.
+HARDEN=(); [ "${NOTARIZE:-}" = 1 ] && HARDEN=(--options runtime --timestamp)
+codesign --force -s "${SIGN_ID:--}" "${HARDEN[@]}" --entitlements Resources/widget.entitlements "$EXT"
+codesign --force -s "${SIGN_ID:--}" "${HARDEN[@]}" --entitlements Resources/app.entitlements "$APP"
 echo "built $APP"
