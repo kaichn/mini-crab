@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Regenerates Resources/AppIcon.icns from the crab drawing in Snapshot.swift (IconView).
+# Regenerates Resources/AppIcon.icns from the Clawd drawing in Snapshot.swift (IconView).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 S=$HOME/Library/Caches/minicrab-build

@@ -166,46 +166,25 @@ enum Snapshot {
 }
 
 
-/// The app icon: an original mini crab on a deep-sea card. Not Clawd: the app's face is its own.
+/// The app icon: Clawd at his keyboard, as in the menu bar, on a warm cream card.
 struct IconView: View {
-    // o shell, d shadow, w eye white, k pupil and mouth
-    static let art = [
-        "..oo............oo..",
-        ".oo..............oo.",
-        ".ooo.o........o.ooo.",
-        ".ooooo........ooooo.",
-        "..ooo..ww..ww..ooo..",
-        "...oo..wk..kw..oo...",
-        "....oo..d..d..oo....",
-        ".....oooooooooo.....",
-        "....oooooooooooo....",
-        "...ooooooooooooooo..",
-        "...oooookooookoooo..",
-        "....oooookkkkoooo...",
-        ".....dddddddddd.....",
-        "...dd.d.d..d.d.dd...",
-        "..d...d......d...d..",
-    ]
-
     var body: some View {
         Canvas { ctx, size in
             let w = size.width
             let card = Path(roundedRect: CGRect(x: w * 0.098, y: w * 0.098, width: w * 0.804, height: w * 0.804), cornerRadius: w * 0.18)
-            ctx.fill(card, with: .linearGradient(Gradient(colors: [Color(hex: 0x2A7DA8), Color(hex: 0x0E2F4F)]),
+            ctx.fill(card, with: .linearGradient(Gradient(colors: [Color(hex: 0xFAF9F5), Color(hex: 0xEDE9DC)]),
                                                  startPoint: .zero, endPoint: CGPoint(x: 0, y: w)))
-            ctx.drawLayer { l in
-                l.clip(to: card)
-                l.fill(Path(CGRect(x: 0, y: w * 0.73, width: w, height: w * 0.27)), with: .color(Color(hex: 0xE8C48A)))
-                let u = (w * 0.68 / 20).rounded()
-                let ox = ((w - 20 * u) / 2).rounded(), oy = (w * 0.76 - CGFloat(Self.art.count) * u).rounded()
-                let colors: [Character: UInt32] = ["o": 0xFF6F59, "d": 0xC9402F, "w": 0xFFFFFF, "k": 0x1B1B22]
-                for (y, row) in Self.art.enumerated() {
-                    for (x, c) in row.enumerated() {
-                        guard let hex = colors[c] else { continue }
-                        l.fill(Path(CGRect(x: ox + CGFloat(x) * u, y: oy + CGFloat(y) * u, width: u, height: u)), with: .color(Color(hex: hex)))
-                    }
-                }
+            let px = Clawd.pixels(ClawdFrame()), typing = Clawd.pixels(Clawd.typing(0))
+            let u = (w * 0.66 / 18).rounded()          // one pixel
+            let ox = (w - 18 * u) / 2, oy = (w - 14 * u) / 2
+            func f(_ r: [PRect], _ c: UInt32, down: Double = 0) {
+                var p = Path()
+                for q in r { p.addRect(CGRect(x: ox + q.x * u, y: oy + (q.y + down) * u, width: q.w * u, height: q.h * u)) }
+                ctx.fill(p, with: .color(Color(hex: c)))
             }
+            f(px.body, 0xD77757); f(px.eyes, 0x141416)
+            // Two rows lower than in the menu bar, so his legs show: they are half of what makes him Clawd.
+            f(typing.kbd, 0x37474F, down: 2); f(typing.keys, 0x90A4AE, down: 2); f(typing.lit, 0xECEFF1, down: 2)
         }
     }
 }
