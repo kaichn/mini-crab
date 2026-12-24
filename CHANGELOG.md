@@ -6,12 +6,13 @@ Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the en
 
 ## [Unreleased]
 
-## [0.8.0] - 2026-12-24
+## [1.0.0] - 2026-12-24
 First release as Mini Crab, by Carl Chen.
 ### Added
 - Clawd in the menu bar, beside the 5-hour and weekly label. He reacts to Claude Code sessions, wears the chosen skin and types at a keyboard while Claude works.
 - Settings → Menu bar: show or hide him, a bigger size, and animation Still / Calm / Lively. Reduce motion keeps him still.
 - A new app icon.
+- An estimate of what your tokens would cost at API list prices, for the last 24 hours and 7 days.
 - Notifications are cards with Clawd and his sky that shrink into the menu bar after a time you pick, instead of system ones, so Focus does not silence them.
 ### Changed
 - Renamed, with its own bundle id (`io.github.kaichn.minicrab`), data folder and log.

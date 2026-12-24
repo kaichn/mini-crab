@@ -7,11 +7,16 @@ Your Claude Code limits in the Mac menu bar, with Clawd typing next to them.
 
 - 5-hour and weekly limits at a glance, with live sessions and history in the panel.
 - Clawd types while Claude works, and wears the skin you pick.
-- Black notification cards when a session waits for you or a limit resets.
+- Notification cards with Clawd and the live sky when a session waits for you or a limit resets.
+- An estimate of what your tokens would cost at API prices.
 
 ## Install
 
-Needs macOS 14+, Claude Code logged in, and Xcode or its command line tools.
+Needs macOS 14+ and Claude Code logged in.
+
+**Download:** get the zip from the [latest release](https://github.com/kaichn/mini-crab/releases/latest), unzip it and move **Mini Crab** to Applications. The app is not notarized, so the first time macOS blocks it: open **System Settings → Privacy & Security** and choose **Open Anyway**.
+
+**Or build it** (needs Xcode or its command line tools):
 
 ```sh
 git clone https://github.com/kaichn/mini-crab.git
