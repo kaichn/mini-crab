@@ -249,7 +249,14 @@ public final class Mascot {
                     look = (tick / 5) % 2 == 1 ? -1 : 1      // limit running out: eyes dart nervously
                 } else if let ml = mouseLook { look = ml }
                 f.look = look
-                if mood == "work" { f.eyes = "focus" }
+                if mood == "work" {
+                    f.eyes = "focus"
+                    // No room to run (the menu bar): he steps on the spot, or he would look idle.
+                    if span == 0 {
+                        f.feet = (tick / 2) % 2 == 1 ? "left" : "right"
+                        if f.feet == "left" && perky { lift = 1 }
+                    }
+                }
                 if act == nil {
                     if tier.hop > 0 && rnd.int(tier.hop) == 0 { start("jump") }
                     if tier.yawn > 0 && rnd.int(tier.yawn) == 0 { start("yawn") }

@@ -36,6 +36,22 @@ final class ClawdTests: XCTestCase {
         XCTAssertEqual(m.step(areaWidth: 200, mouseLook: nil).mood, "dead")
     }
 
+    func testWorkingWithoutRoomStepsOnTheSpot() {
+        let m = Mascot(seed: 1, entrance: false)
+        var i = MascotInput(); i.sessions = 1; i.busy = 1; m.observe(i)
+        var feet = Set<String>()
+        for _ in 0..<20 {
+            let o = m.step(areaWidth: Mascot.width, mouseLook: nil)
+            XCTAssertEqual(o.x, 0)
+            feet.insert(o.frame.feet)
+        }
+        XCTAssertTrue(feet.isSuperset(of: ["left", "right"]))
+        // Idle in the same spot: he stands still.
+        i.busy = 0
+        let still = Mascot(seed: 1, entrance: false); still.observe(i)
+        XCTAssertEqual(still.step(areaWidth: Mascot.width, mouseLook: nil).frame.feet, "both")
+    }
+
     func testSkinParse() throws {
         let s = try XCTUnwrap(SkinParser.parse("---\nname: Hat\nr: #DC2626\n---\n..r\n.rr\n", id: "Hat"))
         XCTAssertEqual(s.layers.count, 1)
