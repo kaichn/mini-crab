@@ -8,7 +8,7 @@ VERSION=$(tr -d "[:space:]" < VERSION)
 STAGE=$HOME/Library/Caches/minicrab-build/dist
 APP="$STAGE/Mini Crab.app"
 mkdir -p dist
-ARCHS="arm64 x86_64" APP="$APP" ./scripts/bundle.sh
+SIGN_ID=- ARCHS="arm64 x86_64" APP="$APP" ./scripts/bundle.sh
 ZIP="dist/MiniCrab-$VERSION-macos.zip"
 rm -f "$ZIP" "$ZIP.sha256"
 ditto -c -k --keepParent --norsrc "$APP" "$ZIP"

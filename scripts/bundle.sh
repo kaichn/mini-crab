@@ -39,5 +39,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSLocationWhenInUseUsageDescription</key><string>Used only to pick the weather for the sky behind Clawd.</string>
 </dict></plist>
 PLIST
-codesign --force -s - "$APP"
+# A stable identity lets macOS remember permissions across rebuilds; an ad-hoc signature changes with every build.
+# SIGN_ID=- forces ad-hoc (package.sh does: a certificate would put its owner's name into the download).
+SIGN_ID=${SIGN_ID:-$(security find-identity -v -p codesigning | awk '/"Apple Development:/ {print $2; exit}')}
+codesign --force -s "${SIGN_ID:--}" "$APP"
 echo "built $APP"
