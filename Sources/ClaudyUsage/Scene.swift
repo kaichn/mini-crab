@@ -118,7 +118,7 @@ final class SceneModel {
     func syncBarClawd() {
         let animate = Prefs.shared.menuBarClawd && !Prefs.shared.motionOff
         if animate, barTimer == nil {
-            let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.stepBarClawd(6) } }
+            let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.stepBarClawd(Mascot.barTicks) } }
             t.tolerance = 0.05
             RunLoop.main.add(t, forMode: .common)
             barTimer = t
@@ -131,7 +131,7 @@ final class SceneModel {
     /// Reduced motion: run past any move, then show the still pose of the current mood.
     private func settleBarClawd() { stepBarClawd(80) }
 
-    /// Six ticks per wake keep his moves near the panel's speed at 2 pictures a second: macOS copies the menu bar item
+    /// A few ticks per wake keep his moves near the panel's speed at 2 pictures a second: macOS copies the menu bar item
     /// on every change, and that costs far more than drawing him.
     private func stepBarClawd(_ ticks: Int) {
         var o = MascotOut()

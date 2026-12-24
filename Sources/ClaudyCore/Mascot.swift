@@ -72,6 +72,8 @@ public final class Mascot {
     public static let px = 2.0, py = 2.2
     public static let sink = 2 * py
     static let burrowDig = 4
+    /// Ticks per menu bar picture. A jump repeats every 6, so 6 would only ever show him at rest.
+    public static let barTicks = 5
 
     public var rnd: Rand
     var x = -1.0, dir = 1.0

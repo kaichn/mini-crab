@@ -52,6 +52,15 @@ final class ClawdTests: XCTestCase {
         XCTAssertEqual(still.step(areaWidth: Mascot.width, mouseLook: nil).frame.feet, "both")
     }
 
+    func testMenuBarSamplingShowsTheFinishedJump() {
+        let m = Mascot(seed: 1, entrance: false)
+        var i = MascotInput(); i.sessions = 1; i.busy = 1; m.observe(i)
+        i.busy = 0; m.observe(i)
+        var o = MascotOut()
+        for _ in 0..<Mascot.barTicks { o = m.step(areaWidth: Mascot.width, mouseLook: nil) }
+        XCTAssertEqual(o.frame.arms, "up")
+    }
+
     func testSkinParse() throws {
         let s = try XCTUnwrap(SkinParser.parse("---\nname: Hat\nr: #DC2626\n---\n..r\n.rr\n", id: "Hat"))
         XCTAssertEqual(s.layers.count, 1)
