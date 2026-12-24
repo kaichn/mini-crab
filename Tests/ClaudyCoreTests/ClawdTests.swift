@@ -48,7 +48,7 @@ final class ClawdTests: XCTestCase {
         XCTAssertNotEqual(a.arms, b.arms)          // consecutive pictures: the other hand
         XCTAssertNotEqual(a.kb, b.kb)
         XCTAssertEqual(Clawd.pixels(a).lit.count, 1)
-        XCTAssertTrue(Clawd.pixels(a).kbd.allSatisfy { $0.y + $0.h <= 10 })     // the bar shows rows 0..9
+        XCTAssertTrue(Clawd.pixels(a).kbd.allSatisfy { $0.y >= 8 && $0.y + $0.h <= 12 })     // under the body, over the legs
         XCTAssertTrue(Clawd.pixels(ClawdFrame()).kbd.isEmpty)
         // Calm rests between bursts; still never moves.
         let calm = working()

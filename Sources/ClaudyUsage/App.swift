@@ -207,9 +207,9 @@ struct MiniBars: View {
     }
 }
 
-/// Clawd beside the bars. His lower two rows are empty while standing, so he sinks by them.
+/// Clawd beside the bars. His lower two rows are empty while standing, so he sinks by them; the keyboard fills all twelve.
 struct TinyClawd: View {
-    static let tall: CGFloat = 26            // fits a 30 pt menu bar; 7 rows of hat above a 1.5 pt Clawd
+    static let tall: CGFloat = 28            // fits a 30 pt menu bar; the tallest hat loses half a point while typing
     let pose: BarClawd
     let skin: Skin
     var large = true
@@ -222,7 +222,7 @@ struct TinyClawd: View {
         Canvas { ctx, size in
             ctx.scaleBy(x: unit, y: unit)
             let px = Clawd.pixels(pose.frame, skin: skin)
-            let room = size.height / unit - CGFloat(Clawd.H) + 2
+            let room = size.height / unit - CGFloat(Clawd.H) + (pose.frame.kb >= 0 ? 0 : 2)
             // A tall hat leaves less room to hop: he jumps lower rather than losing its tip.
             let top = room - min(pose.lift, max(0, room - hat))
             func fill(_ rects: [PRect], _ color: Color) {
@@ -235,10 +235,9 @@ struct TinyClawd: View {
             fill(px.fx, Color(hex: 0x6B7280))
             fill(px.sand, Color(hex: 0xB8955E))
             for (i, rects) in px.acc.enumerated() where i < skin.layers.count { fill(rects, Color(hexString: skin.layers[i].color)) }
-            // Mid grey reads on light and dark menu bars alike.
-            fill(px.kbd, Color(hex: 0x6B7280))
-            fill(px.keys, Color(hex: 0xE5E7EB))
-            fill(px.lit, Color(hex: 0xFACC15))
+            fill(px.kbd, Color(hex: 0x37474F))
+            fill(px.keys, Color(hex: 0x90A4AE))
+            fill(px.lit, Color(hex: 0xECEFF1))
         }
         .frame(width: CGFloat(Clawd.W) * unit, height: height)
     }

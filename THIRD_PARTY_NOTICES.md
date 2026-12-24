@@ -2,7 +2,7 @@
 
 ## fl03er/clawd-usage-mac
 
-The menu bar typing animation (`Clawd.typing` and its keyboard) is adapted from https://github.com/fl03er/clawd-usage-mac.
+The menu bar typing animation (`Clawd.typing`), its keyboard, colours and key order are adapted from https://github.com/fl03er/clawd-usage-mac.
 
 ```
 MIT License

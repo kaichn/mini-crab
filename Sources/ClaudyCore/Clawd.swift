@@ -201,7 +201,7 @@ public enum Clawd {
         }
         // The keyboard covers his legs; the hand that is down has its key lit.
         if f.kb >= 0 {
-            out.kbd = [PRect(0, 8, 18, 2)]
+            out.kbd = [PRect(0, 8, 18, 4)]
             out.keys = typingKeys
             out.lit = [typingKeys[f.kb % typingKeys.count]]
         }
@@ -209,16 +209,17 @@ public enum Clawd {
     }
 
     // MARK: typing (the menu bar, where there is no room to run)
-    // Key layout and hand order adapted from fl03er/clawd-usage-mac (MIT, see THIRD_PARTY_NOTICES.md).
-    /// Eight keys over a space bar. 0-3 are on his left, 4-7 on his right.
-    static let typingKeys = [1.0, 3, 5, 7, 10, 12, 14, 16].map { PRect($0, 8, 1, 1) } + [PRect(5, 9, 8, 1)]
+    // Keyboard and key order from fl03er/clawd-usage-mac (MIT, see THIRD_PARTY_NOTICES.md).
+    /// Thirteen keys in two staggered rows, the space bar among them. 0-3, 8 and 9 are on his left, the rest on his right.
+    static let typingKeys = [1.0, 3, 5, 7, 10, 12, 14, 16].map { PRect($0, 9, 1, 1) }
+        + [(2.0, 1.0), (4, 1), (6, 6), (13, 1), (15, 1)].map { PRect($0.0, 10, $0.1, 1) }
 
     /// One keystroke per call number: the hands take turns and the eyes stay on the keys, with a glance up now and then.
     public static func typing(_ stroke: Int) -> ClawdFrame {
         var f = ClawdFrame()
         let left = stroke % 2 == 0
         f.arms = left ? "right" : "left"          // "right" has the left arm down
-        f.kb = (left ? [2, 0, 3, 1] : [5, 7, 4, 6])[(stroke / 2) % 4]
+        f.kb = (left ? [2, 0, 3, 9, 1, 8, 3, 0] : [5, 7, 4, 12, 6, 11, 4, 7])[(stroke / 2) % 8]
         f.eyes = stroke % 16 >= 14 ? "open" : "focus"
         return f
     }
