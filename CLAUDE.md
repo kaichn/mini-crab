@@ -44,7 +44,7 @@ may run instead, so check the build output first.
 2. `swift test`, `./scripts/bundle.sh`, look at the app.
 3. `./scripts/package.sh` makes `dist/MiniCrab-X.Y.Z-macos.zip` (+ `.sha256`, universal, ad-hoc signed, not notarized).
 4. Commit, `git tag -a vX.Y.Z`, push with the tag, and `gh release create vX.Y.Z --notes-file <the changelog entry> dist/*.zip dist/*.sha256`.
-Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in the README). Use `MINICRAB_DEMO=1` for made-up data, or `MINICRAB_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture.
+Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in `docs/GUIDE.md`). Use `MINICRAB_DEMO=1` for made-up data, or `MINICRAB_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture.
 
 ## Project routine
 - The public plan is `ROADMAP.md`; each item links to an issue. Add or close issues as the work moves, and keep `docs/STATUS.md` (the working log) and `CHANGELOG.md` (*Unreleased*) current with every change.

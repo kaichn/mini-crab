@@ -2,7 +2,7 @@
 
 All notable changes to Mini Crab (entries up to 0.7.2 are from Claudy Usage, which it is forked from). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow [semantic versioning](https://semver.org). The version of the app is in the [`VERSION`](VERSION) file.
 
-Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the entry below. For Homebrew, download and source installations, see [Updating](README.md#updating).
+Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the entry below. For Homebrew, download and source installations, see [Updating](README.md#install).
 
 ## [Unreleased]
 

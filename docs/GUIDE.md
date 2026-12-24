@@ -154,7 +154,7 @@ g: #9CA3AF
 - **Location is optional.** The system's location, with your permission, is used only to ask Open-Meteo for the weather. It is not sent anywhere else, and the original's lookup by IP address (a third party) was **left out**. You can refuse and type a fixed place instead.
 - **Transcripts stay local.** Reading `~/.claude/projects` only counts tokens, timestamps and the folder of each project; the text of your conversations is not kept.
 - **It changes nothing it was not asked to.** The one file of Claude Code it ever writes is `settings.json`, only when you change something in the Claude Code tab, and it keeps a backup. `claude update` runs only when you click it.
-- **No self-update.** The original downloads and runs its own new versions; this port does not. Pull the code and rebuild; see [Build and install](../README.md#build-and-install).
+- **No self-update.** The original downloads and runs its own new versions; this port does not. Pull the code and rebuild; see [Install](../README.md#install).
 - **What it stores**, all in your user folders: `~/Library/Application Support/MiniCrab/` (the limits history, your presets, your skins), `~/Library/Logs/MiniCrab.log` (probe failures; it starts over past 200 KB), the app's preferences (`defaults read io.github.kaichn.minicrab`), and `settings.json.clawd-bak` next to Claude Code's settings.
 
 ## What is new compared with the original
@@ -190,7 +190,7 @@ Left out on purpose or not done yet (the full comparison is in [docs/PARITY.md](
 - **Self-update** and the **lookup of your location by IP**, for the reasons in [Privacy](#privacy-and-security).
 - Russian and French (the original has them); Portuguese and English are here.
 - **Not yet exercised by hand:** dragging the floating widget and the click that folds the bubble, *Launch at login*, and typing a fixed place in Settings. They are built and checked as far as the screen captures show, but treat them as new.
-- The download is not notarized (no Apple Developer ID): see [Install](../README.md#download-the-app).
+- There is no prebuilt download: you build it yourself (see [Install](../README.md#install)).
 
 ## Troubleshooting
 
@@ -230,5 +230,5 @@ Other documents: [ROADMAP.md](../ROADMAP.md), [CONTRIBUTING.md](../CONTRIBUTING.
 
 ## Versions and news
 
-The version is in the [`VERSION`](../VERSION) file (semantic versioning); `bundle.sh` writes it into the app, and you see it in the card's footer and in Settings. What changed in each version is in [**CHANGELOG.md**](../CHANGELOG.md). Each release is a tag (`vX.Y.Z`) with a GitHub Release whose notes are the changelog's entry and whose zip is the app; **Watch → Custom → Releases** on GitHub tells you when there is a new one. For each installation method, see [Build and install](../README.md#build-and-install).
+The version is in the [`VERSION`](../VERSION) file (semantic versioning); `bundle.sh` writes it into the app, and you see it in the card's footer and in Settings. What changed in each version is in [**CHANGELOG.md**](../CHANGELOG.md). Each release is a tag (`vX.Y.Z`) with a GitHub Release whose notes are the changelog's entry and whose zip is the app; **Watch → Custom → Releases** on GitHub tells you when there is a new one. For each installation method, see [Install](../README.md#install).
 
