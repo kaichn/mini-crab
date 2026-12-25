@@ -29,7 +29,6 @@ final class AppModel {
     var celebrateUntil: Date?
     var alertEarly = false                         // the reset came before its time
     var previewWaitingUntil: Date?
-    @ObservationIgnored private var prevWaiting = 0
     let scene: SceneModel
 
     private var timers: [Timer] = []
@@ -119,7 +118,7 @@ final class AppModel {
             let s = Sessions.list()
             Task { @MainActor in
                 self.listing = false
-                if s != self.sessions { self.sessions = s; self.scene.observe(model: self); self.sessionsChanged() }
+                if s != self.sessions { let old = self.sessions; self.sessions = s; self.scene.observe(model: self); self.sessionsChanged(from: old) }
             }
         }
     }
@@ -203,14 +202,21 @@ final class AppModel {
         if d.save() { WidgetCenter.shared.reloadAllTimelines() }
     }
 
-    /// Sessions changed: a newly waiting one is worth a notification (if asked for).
-    private func sessionsChanged() {
-        let waiting = sessions.filter(\.waiting)
-        defer { prevWaiting = waiting.count }
-        if waiting.isEmpty && prevWaiting > 0 { Notifier.nothingWaiting() }
-        guard waiting.count > prevWaiting, Prefs.shared.alertsNotifyWaiting, let s = waiting.first else { return }
-        let where_ = [Redact.name(s.git?.repo ?? s.name, "project"), s.git.map { Redact.name($0.branch, "branch") }].compactMap { $0 }.joined(separator: " · ")
-        Notifier.post(.waiting, L.t("notify.waiting"), where_, model: self)
+    /// Sessions changed: one that finished or newly waits is worth a notification (if asked for).
+    private func sessionsChanged(from old: [ClaudeSession]) {
+        if old.contains(where: \.waiting) && !sessions.contains(where: \.waiting) { Notifier.nothingWaiting() }
+        let finished = SessionChanges.finished(old: old, new: sessions), waiting = SessionChanges.newlyWaiting(old: old, new: sessions)
+        if Prefs.shared.alertsNotifyFinished, !finished.isEmpty {
+            Notifier.post(.finished, L.t("notify.finished"), finished.map(label).joined(separator: "\n"), model: self)
+        }
+        // Last, so it wins the one card when both happen at once: it needs you.
+        if Prefs.shared.alertsNotifyWaiting, !waiting.isEmpty {
+            Notifier.post(.waiting, L.t("notify.waiting"), waiting.map(label).joined(separator: "\n"), model: self)
+        }
+    }
+
+    private func label(_ s: ClaudeSession) -> String {
+        [Redact.name(s.git?.repo ?? s.name, "project"), s.git.map { Redact.name($0.branch, "branch") }].compactMap { $0 }.joined(separator: " · ")
     }
 
     /// The forecast says the 5 h limit comes within the hour and before the reset: one notification per window.

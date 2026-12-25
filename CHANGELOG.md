@@ -6,6 +6,12 @@ Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the en
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-25
+### Added
+- A notification when a session finishes its work (Settings → Menu bar → Alerts). On if you already had the "waits for you" one on.
+### Fixed
+- The "waits for you" notification was skipped when one session stopped waiting just as another started, and could name the wrong session.
+
 ## [1.1.0] - 2026-12-24
 ### Changed
 - The download is signed with a Developer ID and notarized by Apple: it opens without **Open Anyway**.

@@ -43,7 +43,8 @@ may run instead, so check the build output first.
 1. Put the new number in `VERSION`; move the `[Unreleased]` notes of `CHANGELOG.md` under a new `## [x.y.z] - date` heading.
 2. `swift test`, `./scripts/bundle.sh`, look at the app.
 3. `./scripts/package.sh` makes `dist/MiniCrab-X.Y.Z-macos.zip` (+ `.sha256`, universal). It signs with the Developer ID and notarizes (needs the `minicrab-notary` keychain login); check it does not print "NOT notarized".
-4. Commit, `git tag -a vX.Y.Z`, push with the tag, and `gh release create vX.Y.Z --notes-file <the changelog entry> dist/*.zip dist/*.sha256`.
+4. Commit, `git tag -a vX.Y.Z`, push with the tag, and `gh release create vX.Y.Z --notes-file <the changelog entry> dist/*.zip dist/*.sha256`. End the notes with the line ``SHA-256: `<hash from dist/*.sha256>` ``.
+   Then verify what was published: `gh release download vX.Y.Z -D <empty folder>` and, in it, `shasum -a 256 -c *.sha256` must say OK, with the same hash as in the notes. Only then go on to the cask.
 5. Bump `version` and `sha256` (from `dist/*.sha256`) in `Casks/mini-crab.rb` of the tap repo `kaichn/homebrew-tap`, commit and push.
 Screenshots and GIFs for the README come from the app itself: `--readme`, `--float-test`, `--float-gif`, `--gifs`, `--alerts`, `--banner` (see "Development" in `docs/GUIDE.md`). Use `MINICRAB_DEMO=1` for made-up data, or `MINICRAB_REDACT=1` with real use (names replaced). Never put real session names, e-mails or paths in a picture.
 

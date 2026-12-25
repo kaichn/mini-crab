@@ -6,8 +6,8 @@ import MiniCrabCore
 // The state lives in AppModel (alertWaiting, alertCelebrating, alertTick); these are the pieces that draw it.
 
 enum ToastKind {
-    case waiting, reset, pace
-    var color: Color { self == .reset ? T.ok : T.warn }
+    case waiting, finished, reset, pace
+    var color: Color { self == .reset || self == .finished ? T.ok : T.warn }
 }
 
 /// Our own card instead of a system notification, which cannot be styled: in the panel's style.

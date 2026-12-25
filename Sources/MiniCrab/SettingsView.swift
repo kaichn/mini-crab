@@ -222,6 +222,7 @@ struct BarTab: View {
             SwitchRow(label: L.t("alerts.reduce"), hint: L.t("alerts.reduce.hint"), isOn: $prefs.reduceMotion)
             SwitchRow(label: L.t("alerts.animate"), hint: L.t("alerts.animate.hint"), isOn: $prefs.alertsAnimate)
             SwitchRow(label: L.t("alerts.notifyWaiting"), isOn: $prefs.alertsNotifyWaiting)
+            SwitchRow(label: L.t("alerts.notifyFinished"), isOn: $prefs.alertsNotifyFinished)
             SwitchRow(label: L.t("alerts.notifyPace"), isOn: $prefs.alertsNotifyPace)
             SwitchRow(label: L.t("alerts.notifyReset"), isOn: $prefs.alertsNotifyReset)
             HStack(spacing: 8) {

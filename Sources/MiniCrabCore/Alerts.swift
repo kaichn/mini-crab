@@ -23,3 +23,17 @@ public enum ResetDetector {
         return out
     }
 }
+
+/// What changed between two looks at the running sessions, matched by process.
+public enum SessionChanges {
+    /// Was working, now neither works nor waits. A session that went away (terminal closed) does not count.
+    public static func finished(old: [ClaudeSession], new: [ClaudeSession]) -> [ClaudeSession] {
+        let busy = Set(old.filter(\.busy).map(\.pid))
+        return new.filter { busy.contains($0.pid) && !$0.busy && !$0.waiting }
+    }
+
+    public static func newlyWaiting(old: [ClaudeSession], new: [ClaudeSession]) -> [ClaudeSession] {
+        let before = Set(old.filter(\.waiting).map(\.pid))
+        return new.filter { $0.waiting && !before.contains($0.pid) }
+    }
+}
