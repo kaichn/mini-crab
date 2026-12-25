@@ -114,6 +114,10 @@ final class SceneModel {
         if barWanted == .still { drawBarClawd(.still) }
     }
 
+    /// Claude finished: the panel, the card and the menu bar show the same move.
+    @ObservationIgnored private var finishDeck = FinishDeck()
+    func finished() { let move = finishDeck.next(); clawd.finish(move); barMascot.finish(move) }
+
     func celebrate() { clawd.celebrate(); barMascot.celebrate() }
 
     /// The chosen level; "Reduce motion" (here or in the system) always means still.
@@ -353,7 +357,7 @@ struct SceneCanvas: View {
                 ctx.fill(Path(CGRect(x: sx, y: sy, width: 3, height: 4.5)), with: .color(Color(hex: 0x7DD3FC, opacity: 1 - p)))
             }
             if !m.bubble.isEmpty {
-                let c: Color = m.bubble == "?" ? T.warn : m.bubble == "!" ? T.ok : Color(hex: 0x93C5FD)
+                let c: Color = m.bubble == "?" ? T.warn : m.bubble == "!" || m.bubble == "✓" ? T.ok : Color(hex: 0x93C5FD)
                 ctx.draw(Text(m.bubble).font(.system(size: 11, weight: .bold)).foregroundColor(c),
                          at: CGPoint(x: ox + Mascot.width / 2, y: h - (22 + m.lift + 1.5 * sin(Double(scene.clawd.tickValue) / 3)) - 6))
             }

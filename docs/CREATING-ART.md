@@ -139,7 +139,7 @@ Example: a little dance. Add inside the dictionary in `Clawd.seqs`:
          F("arms-up", 2, off: 1) + F("arms-up", 3) + bo,
 ```
 
-and add `"dance"` to `Clawd.seqNames`. That is all: it becomes one of the moves a click can pick, because
+and add `"dance"` to `Clawd.seqNames` (or to `Clawd.finishActs`, for the moves he makes when Claude is done: under 80 frames, no `x:`, ending on `default`). That is all: it becomes one of the moves a click can pick, because
 `clickActs` is every sequence that starts in place (first frame `x == 0`) except `celebrate`.
 Run `swift test`: a test checks that `seqs` and `seqNames` agree.
 

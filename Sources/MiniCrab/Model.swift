@@ -206,6 +206,7 @@ final class AppModel {
     private func sessionsChanged(from old: [ClaudeSession]) {
         if old.contains(where: \.waiting) && !sessions.contains(where: \.waiting) { Notifier.nothingWaiting() }
         let finished = SessionChanges.finished(old: old, new: sessions), waiting = SessionChanges.newlyWaiting(old: old, new: sessions)
+        if !finished.isEmpty && waiting.isEmpty { scene.finished() }
         if Prefs.shared.alertsNotifyFinished, !finished.isEmpty {
             Notifier.post(.finished, L.t("notify.finished"), finished.map(label).joined(separator: "\n"), model: self)
         }

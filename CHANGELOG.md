@@ -6,6 +6,12 @@ Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the en
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-25
+### Added
+- Clawd celebrates a finished session with one of eight new moves (hooray, dance, bow, dust-off, pirouette, phew, approve, cherish) instead of always the same jump: shuffled, never the same twice in a row, and the same one on the card, the panel and the menu bar.
+### Fixed
+- Closing a terminal while Claude worked no longer counts as finished for Clawd.
+
 ## [1.2.0] - 2026-12-25
 ### Added
 - A notification when a session finishes its work (Settings → Menu bar → Alerts). On if you already had the "waits for you" one on.

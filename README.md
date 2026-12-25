@@ -31,6 +31,10 @@ A card slides in at the top right, with Clawd and what happened, when:
 
 Each has its own switch in **Settings → Menu bar → Alerts**; only the 5-hour warning is on by default. Cards hide after 3, 6 or 15 seconds, or stay until you click them.
 
+When Claude is done, Clawd celebrates with one of eight little moves, a different one each time:
+
+<img src="docs/images/finish.gif" width="380" alt="Clawd's finish moves: hooray, dance, bow, dust-off, pirouette, phew, approve, cherish">
+
 ## App icons
 
 Twelve to choose from in **Settings → Look**, at the keyboard or away from it.

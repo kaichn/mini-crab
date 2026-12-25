@@ -18,7 +18,7 @@ final class ClawdTests: XCTestCase {
     }
 
     func testSequencesAndClickActs() {
-        XCTAssertEqual(Clawd.seqs.count, Clawd.seqNames.count)
+        XCTAssertEqual(Set(Clawd.seqs.keys), Set(Clawd.seqNames + Clawd.finishActs))
         XCTAssertFalse(Clawd.clickActs.contains("celebrate"))
         XCTAssertFalse(Clawd.clickActs.contains("waddle"))   // slides in from the side
         XCTAssertEqual(Clawd.actLen("jump"), Clawd.seqs["jump"]!.count)
@@ -57,12 +57,40 @@ final class ClawdTests: XCTestCase {
         XCTAssertEqual(still.barPicture(.still).frame, still.barPicture(.still).frame)
     }
 
-    func testMenuBarSamplingShowsTheFinishedJump() {
+    func testMenuBarSamplingShowsEveryFinishMove() {
         for motion in [BarMotion.calm, .lively] {
-            let m = working()
-            var i = MascotInput(); i.sessions = 1; m.observe(i)
-            XCTAssertTrue((0..<3).contains { _ in m.barPicture(motion).frame.arms == "up" }, "\(motion)")
+            for move in Clawd.finishActs {
+                let m = working()
+                var i = MascotInput(); i.sessions = 1; m.observe(i); m.finish(move)
+                let seen = (0..<8).map { _ in m.barPicture(motion).frame }
+                XCTAssertGreaterThan(Set(seen.map { "\($0)" }).count, 1, "\(motion) \(move)")
+            }
         }
+    }
+
+    func testFinishMovesStayInPlaceAndEndAtRest() {
+        for move in Clawd.finishActs {
+            let s = Clawd.seqs[move]!
+            XCTAssertLessThan(s.count, BarMotion.still.ticks, move)      // else a still menu bar would freeze in mid-move
+            XCTAssertTrue(s.allSatisfy { $0.x == 0 }, move)
+            XCTAssertEqual(s.last, ClawdFrame(), move)
+        }
+    }
+
+    func testFinishDeckVaries() {
+        for seed in 0..<50 {
+            var d = FinishDeck(seed: UInt64(seed)); let n = Clawd.finishActs.count
+            let got = (0..<n * 4).map { _ in d.next() }
+            XCTAssertEqual(Set(got.prefix(n)).count, n)
+            XCTAssertFalse(zip(got, got.dropFirst()).contains { $0 == $1 })
+        }
+    }
+
+    func testFinishDoesNotCutTheResetPartyOrADeadClawd() {
+        let m = Mascot(seed: 1, entrance: false)
+        m.celebrate(); m.finish("bow"); XCTAssertEqual(m.act, "celebrate")
+        let d = Mascot(seed: 1, entrance: false)
+        var i = MascotInput(); i.sessions = 1; i.sessionPct = 100; d.observe(i); d.finish("bow"); XCTAssertNil(d.act)
     }
 
     func testSkinParse() throws {

@@ -70,6 +70,7 @@ The crab from Claude Code's welcome screen, drawn from the same block glyphs and
 | a session is working | runs edge to edge with a focused squint, dust flying |
 | a session is waiting for you | wide eyes, jumps and waves, a yellow **?** above |
 | a session just finished | crouches and throws his arms up |
+| Claude finishes | one of eight content little moves, a different one each time: hooray, dance, bow, dust-off, pirouette, phew, approve, cherish |
 | you click him | a random Claude Code animation (jump, spin, peekaboo, wink, boop, sneeze, coin hop…) and a heart |
 | the 5-hour window resets | celebrates: two jumps, a green **!**, confetti |
 | the session is above the red level | sweats and darts his eyes |
@@ -90,6 +91,8 @@ Behind him is a **sky** that follows the real sunrise and sunset where you are: 
 </tr>
 <tr>
 <td align="center"><img src="images/hearts.gif" width="380" alt="Hearts are his health: less limit left, slower and sleepier"><br><sub>Hearts are his health: less limit left, slower and sleepier</sub></td>
+<td align="center"><img src="images/finish.gif" width="380" alt="Claude finishes: one of eight content little moves"><br><sub>Claude finishes: a different little move each time</sub></td>
+</tr><tr>
 <td align="center"><img src="images/weather.gif" width="380" alt="The sky follows the time of day and the weather"><br><sub>The sky follows the time of day and the weather</sub></td>
 </tr>
 </table>

@@ -51,6 +51,21 @@ public enum BarMotion: String, CaseIterable, Sendable {
     public var ticks: Int { self == .still ? 80 : self == .calm ? 5 : 2 }
 }
 
+/// Deals the finish moves like a shuffled deck: all of them before any comes back, never the same twice in a row.
+public struct FinishDeck {
+    private var rnd: Rand, deck: [String] = [], last = ""
+    public init(seed: UInt64? = nil) { rnd = Rand(seed: seed) }
+    public mutating func next() -> String {
+        if deck.isEmpty {
+            var rest = Clawd.finishActs
+            while !rest.isEmpty { deck.append(rest.remove(at: rnd.int(rest.count))) }
+            if deck.last == last { deck.swapAt(0, deck.count - 1) }
+        }
+        last = deck.removeLast()
+        return last
+    }
+}
+
 public struct MascotInput: Sendable {
     public var busy = 0, waiting = 0, sessions = 0
     public var sessionPct: Int?
@@ -96,7 +111,6 @@ public final class Mascot {
     var idleSince = Date()
     var act: String?, actT = 0
     var loveT = -1, noteT = -1, confT = -1
-    var busy = -1, waiting = 0
     var lastReset: Date?, lastPct: Int?
     var pct: Int?
     var buried = false
@@ -116,6 +130,12 @@ public final class Mascot {
     /// The celebration (two jumps, "!" and confetti), for resets the usage numbers did not show him.
     public func celebrate() { start("celebrate") }
 
+    /// Claude finished a reply: cuts into whatever he does, except the bigger party of a reset or lying flat.
+    public func finish(_ name: String) {
+        if mood == "dead" || act == "celebrate" { return }
+        start(name)
+    }
+
     /// Plays one move now (developer menu).
     public func play(_ name: String) {
         guard Clawd.seqs[name] != nil || Clawd.customLen[name] != nil else { return }
@@ -126,6 +146,7 @@ public final class Mascot {
     func start(_ name: String) {
         act = name; actT = 0
         if name == "celebrate" { startConfetti() }
+        if name == "cherish" { loveT = 0 }
     }
 
     func startConfetti() {
@@ -157,9 +178,6 @@ public final class Mascot {
         else { m = "sleep" }
         if m != mood { idleSince = now }
         mood = m
-        // A session finished its reply (rather than stopping to wait for us): jump.
-        if busy > 0 && i.busy < busy && i.waiting <= waiting && act == nil { start("jump") }
-        busy = i.busy; waiting = i.waiting
         crit = p.map { Format.level($0) == .crit } ?? false
         pct = p
         // The 5-hour window reset: reset time moved forward and the percent dropped: celebrate.
@@ -343,7 +361,7 @@ public final class Mascot {
             f.eyes = fr.eyes; f.arms = fr.arms; f.feet = fr.feet; f.off = fr.off; f.x = fr.x
             f.facing = fr.facing; f.poof = fr.poof; f.shadow = fr.shadow
             f.look = 0
-            if name == "celebrate" { bubble = "!" }
+            bubble = Clawd.actBubble[name] ?? ""
         } else {
             switch name {
             case "wave":

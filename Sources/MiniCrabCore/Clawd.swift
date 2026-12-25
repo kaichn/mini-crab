@@ -250,7 +250,26 @@ public enum Clawd {
         let jump = cr + F("arms-up", 3) + bo + cr + F("arms-up", 3) + bo
         var waddle = F("look-right", 1, x: -9)
         for u in -6 ... -1 { waddle += F("right/down/" + (u % 2 == 0 ? "left" : "right"), 2, x: u) }
+        let glad = "happy/down/both", cheer = "happy/up/both", rest = "closed/down/both"
+        let sway = F("happy/left/left", 4) + F("happy/right/right", 4)
+        let nod = F(glad, 3, off: 1) + F(glad, 3)
+        let clap = F("focus/right/both", 2) + F("focus/left/both", 2)
+        let bow = F(rest, 2) + F(rest, 9, off: 1) + F(rest, 2)
         return [
+            // Finished: one of these when Claude is done (finishActs).
+            "hooray": cr + F(cheer, 4) + F(glad, 2) + cr + F(cheer, 4) + F(glad, 2) + cr + F(cheer, 8) +
+                      F("wink/up/both", 6) + F(glad, 6) + bo,
+            "dance": sway + sway + sway + F("closed/left/left", 4) + F("closed/right/right", 4) + F(cheer, 8) + F(glad, 5) + bo,
+            "bow": F(cheer, 7) + bow + F(glad, 7) + bow + F(glad, 8) + ts,
+            "dust-off": clap + clap + clap + F("wide/down/both", 4) + F(glad, 10) + F("wink/right/both", 8) + F(glad, 4) + bo,
+            "pirouette": cr + turn(["right-12", "right-30", "right-55", "right-75", "edge", "back-105", "back-125", "back-150", "back"]) +
+                         F("face:back", 2) + turn(["back-150", "back-125", "back-105", "edge", "left-75", "left-55", "left-30", "left-12"]) +
+                         F(cheer, 12) + F(glad, 8) + bo,
+            "phew": F("closed/up/both", 9) + F(rest, 3) + F(rest, 2, off: 1, poof: "dot") + F(rest, 12, off: 1, poof: "wave") +
+                    F(rest, 3) + F(glad, 14) + bo,
+            "approve": F("look-left", 6) + F("look-right", 6) + F("wide/down/both", 4) + nod + nod + nod + F("wink/down/both", 8) + F(glad, 4) + bo,
+            "cherish": F("wide/down/both", 3) + F(cheer, 5) + F(rest, 12) + F(glad, 5) + F("happy/down/left", 4) + F("happy/down/right", 4) +
+                       F(glad, 6) + ts,
             "jump": jump,
             "look": F("look-right", 5) + F("look-left", 5) + bo,
             "celebrate": jump + F("default", 3, off: 1),
@@ -288,6 +307,10 @@ public enum Clawd {
     /// Order matters for random picks only through the set, but keep it stable.
     public static let seqNames = ["jump", "look", "celebrate", "skip", "spin", "peekaboo", "drop", "waddle",
                                   "peek", "wink", "boop", "tap", "sneeze", "turn", "coin-hop"]
+    /// When Claude finishes a reply: content little routines, all in place. Under 80 ticks: a still menu bar skips past them.
+    public static let finishActs = ["hooray", "dance", "bow", "dust-off", "pirouette", "phew", "approve", "cherish"]
+    /// What floats over his head during a move.
+    static let actBubble = ["celebrate": "!", "dance": "♪", "dust-off": "✓", "approve": "✓"]
     /// On click: everything that starts in place (no slide-in).
     public static let clickActs = seqNames.filter { seqs[$0]![0].x == 0 && $0 != "celebrate" }
     public static let entranceActs = seqNames.filter { $0 != "celebrate" }

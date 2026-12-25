@@ -90,15 +90,22 @@ enum DevTools {
         }
         let now = Date()
 
-        // A session starts working, finishes (he jumps), then waits for you.
+        // A session starts working, finishes (he cheers), then waits for you.
         save("tour", scene(seed: 3, hour: 14, ticks: 135) { m, i, pct, _ in
             switch i {
             case 0: m.scene.clawd.observe(input(0, 0, 1, pct: pct))
             case 12: m.scene.clawd.observe(input(1, 0, 1, pct: pct))
-            case 62: m.scene.clawd.observe(input(0, 0, 1, pct: pct))          // finished
+            case 62: m.scene.clawd.observe(input(0, 0, 1, pct: pct)); m.scene.clawd.finish("hooray")   // finished
             case 95: m.scene.clawd.observe(input(0, 1, 1, pct: pct))          // waits for you
             default: break
             }
+        })
+        // Every move he can make when Claude is done, one after the other.
+        var starts: [Int: String] = [:], at = 45      // his entrance first
+        for a in Clawd.finishActs { starts[at] = a; at += Clawd.actLen(a) + 8 }
+        save("finish", scene(seed: 4, hour: 14, ticks: at) { m, i, pct, _ in
+            if i == 0 { m.scene.clawd.observe(input(0, 0, 1, pct: pct)) }
+            if let a = starts[i] { m.scene.clawd.finish(a) }
         })
         // Nothing runs: he burrows into the sand and sleeps.
         save("sleep", scene(seed: 2, hour: 23, ticks: 100) { m, i, pct, _ in
