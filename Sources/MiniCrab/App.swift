@@ -166,7 +166,7 @@ struct MiniBars: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            if let clawd { TinyClawd(pose: clawd.pose, skin: clawd.skin, large: largeClawd) }
+            if let clawd { TinyClawd(pose: clawd.pose, skin: clawd.skin, large: largeClawd, light: light) }
             if waiting {
                 Text("?").font(.system(size: 9, weight: .heavy, design: .rounded)).foregroundStyle(Color.black.opacity(0.85))
                     .frame(width: 13, height: 13).background(Circle().fill(T.warn))
@@ -218,6 +218,7 @@ struct TinyClawd: View {
     let pose: BarClawd
     let skin: Skin
     var large = true
+    var light = false
 
     var body: some View {
         // 1.5 pt is 3 device pixels on a 2x screen, so he stays sharp.
@@ -243,6 +244,11 @@ struct TinyClawd: View {
             fill(px.kbd, Color(hex: 0x37474F))
             fill(px.keys, Color(hex: 0x90A4AE))
             fill(px.lit, Color(hex: 0xECEFF1))
+            // Asleep: z's rise to the right of his head, each a bit bigger.
+            for i in 0..<pose.z {
+                ctx.draw(Text("z").font(.system(size: 4.5 + CGFloat(i), weight: .heavy, design: .rounded)).foregroundColor(light ? .black : .white),
+                         at: CGPoint(x: 14 + 1.1 * CGFloat(i), y: top + 2 - 3.9 * CGFloat(i)))
+            }
         }
         .frame(width: CGFloat(Clawd.W) * unit, height: height)
     }

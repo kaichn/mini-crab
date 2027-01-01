@@ -5,6 +5,8 @@ All notable changes to Mini Crab (entries up to 0.7.2 are from Claudy Usage, whi
 Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the entry below. For Homebrew, download and source installations, see [Updating](README.md#install).
 
 ## [Unreleased]
+### Added
+- Clawd sleeps in the menu bar when nobody uses Claude: dug into the sand, eyes closed, z's over his head. He nods off when no Claude Code session is open, or when none has worked or waited for you for ten minutes, and wakes with the next one.
 
 ## [1.3.0] - 2026-12-25
 ### Added

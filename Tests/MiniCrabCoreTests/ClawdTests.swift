@@ -57,6 +57,26 @@ final class ClawdTests: XCTestCase {
         XCTAssertEqual(still.barPicture(.still).frame, still.barPicture(.still).frame)
     }
 
+    func testMenuBarClawdSleepsWhenNobodyUsesClaude() {
+        func bar(_ before: MascotInput, _ i: MascotInput, ago: Double, _ motion: BarMotion = .calm) -> [MascotOut] {
+            let m = Mascot(seed: 1, entrance: false), t = Date().addingTimeInterval(-ago)
+            m.observe(before, now: t); m.observe(i, now: t)
+            return (0..<40).map { _ in m.barPicture(motion) }
+        }
+        var busy = MascotInput(); busy.sessions = 1; busy.busy = 1
+        var idle = MascotInput(); idle.sessions = 1
+        var waiting = idle; waiting.waiting = 1
+        for asleep in [bar(busy, MascotInput(), ago: 0), bar(busy, idle, ago: 700)] {
+            let late = asleep.suffix(20)                     // past the digging
+            XCTAssertTrue(late.allSatisfy { $0.frame.eyes == "closed" && $0.frame.dig > 0 })
+            XCTAssertEqual(Set(late.map(\.barZ)), [1, 2, 3])
+        }
+        for awake in [bar(idle, busy, ago: 700), bar(busy, waiting, ago: 700), bar(busy, idle, ago: 0)] {
+            XCTAssertTrue(awake.allSatisfy { $0.barZ == 0 })
+        }
+        XCTAssertEqual(Set(bar(busy, idle, ago: 700, .still).map(\.barZ)), [2])
+    }
+
     func testMenuBarSamplingShowsEveryFinishMove() {
         for motion in [BarMotion.calm, .lively] {
             for move in Clawd.finishActs {

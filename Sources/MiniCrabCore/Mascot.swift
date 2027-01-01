@@ -82,6 +82,7 @@ public struct MascotOut: Sendable {
     public var x = 0.0, lift = 0.0
     public var bubble = ""
     public var zzz: Double?             // progress 0..1 of the floating "z"
+    public var barZ = 0                 // menu bar only: how many z's stand over him, 0 awake
     public var sweat: Double?           // progress 0..1
     public var dust: [DustBit] = []
     public var confetti: [ConfettiBit] = []
@@ -198,6 +199,13 @@ public final class Mascot {
             // Calm types 2 s and rests 3 s; an unchanged picture costs nothing.
             if motion == .lively || (motion == .calm && pictures % 10 < 4) { stroke += 1 }
             pictures += 1
+        } else if (o.mood == "sleep" || o.mood == "doze") && act == nil {
+            // Nobody uses Claude: no session, or none that worked for ten minutes. One clear picture for both.
+            o.frame = ClawdFrame()
+            o.frame.dig = Mascot.burrowDig; o.frame.eyes = "closed"
+            o.lift = 0
+            // A new z every 3 s at most: he may sleep all night, and every picture costs a redraw.
+            o.barZ = motion == .still ? 2 : tick / 30 % 3 + 1
         }
         return o
     }

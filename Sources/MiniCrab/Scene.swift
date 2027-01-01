@@ -43,6 +43,7 @@ enum Skins {
 struct BarClawd: Equatable {
     var frame = ClawdFrame()
     var lift = 0.0            // whole points: anything finer would be a redraw nobody sees
+    var z = 0                 // z's over his head while he sleeps
 }
 
 /// Drives Clawd and the sky while the panel is open. Mood changes are fed by the model's polling even when closed.
@@ -140,7 +141,7 @@ final class SceneModel {
 
     private func drawBarClawd(_ motion: BarMotion) {
         let o = barMascot.barPicture(motion)
-        let next = BarClawd(frame: o.frame, lift: o.lift.rounded())
+        let next = BarClawd(frame: o.frame, lift: o.lift.rounded(), z: o.barZ)
         if next != barClawd { barClawd = next }
     }
 
