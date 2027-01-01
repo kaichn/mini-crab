@@ -77,6 +77,24 @@ final class ClawdTests: XCTestCase {
         XCTAssertEqual(Set(bar(busy, idle, ago: 700, .still).map(\.barZ)), [2])
     }
 
+    func testRisingUsageKeepsClawdAwake() {
+        for sessions in [0, 1] {                             // claude.ai in use: no session works, but the percent goes up
+            let m = Mascot(seed: 1, entrance: false), t = Date().addingTimeInterval(-3600)
+            func asleep(_ pct: Int, at s: Double) -> Bool {
+                var i = MascotInput(); i.sessions = sessions; i.sessionPct = pct
+                m.observe(i, now: t.addingTimeInterval(s))
+                return (0..<20).map { _ in m.barPicture(.calm) }.last!.barZ > 0
+            }
+            var busy = MascotInput(); busy.sessions = 1; busy.busy = 1; busy.sessionPct = 20
+            m.observe(busy, now: t)
+            XCTAssertTrue(asleep(20, at: 0))
+            XCTAssertFalse(asleep(21, at: 3590))             // went up just now
+            XCTAssertFalse(asleep(21, at: 3595))             // and he stays up for a while
+            XCTAssertEqual(asleep(21, at: 4300), sessions == 0)   // (step() reads the real clock for open sessions)
+            XCTAssertEqual(asleep(5, at: 4310), sessions == 0)    // a reset is not use
+        }
+    }
+
     func testMenuBarSamplingShowsEveryFinishMove() {
         for motion in [BarMotion.calm, .lively] {
             for move in Clawd.finishActs {

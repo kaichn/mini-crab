@@ -110,6 +110,7 @@ public final class Mascot {
     public var forceCrit = false
     var crit = false
     var idleSince = Date()
+    var usedAt = Date.distantPast      // the limit last went up: Claude is in use somewhere, maybe on claude.ai
     var act: String?, actT = 0
     var loveT = -1, noteT = -1, confT = -1
     var lastReset: Date?, lastPct: Int?
@@ -171,11 +172,12 @@ public final class Mascot {
     /// Called whenever sessions or limits are refreshed (Set-MascotMood).
     public func observe(_ i: MascotInput, now: Date = Date()) {
         let p = i.sessionPct
+        if let p, let old = pct, p > old { usedAt = now; idleSince = now }
         let m: String
         if let p, p >= 100 { m = "dead" }
         else if i.waiting > 0 { m = "wait" }
         else if i.busy > 0 { m = "work" }
-        else if i.sessions > 0 { m = "idle" }
+        else if i.sessions > 0 || now.timeIntervalSince(usedAt) < 600 { m = "idle" }
         else { m = "sleep" }
         if m != mood { idleSince = now }
         mood = m
@@ -200,7 +202,7 @@ public final class Mascot {
             if motion == .lively || (motion == .calm && pictures % 10 < 4) { stroke += 1 }
             pictures += 1
         } else if (o.mood == "sleep" || o.mood == "doze") && act == nil {
-            // Nobody uses Claude: no session, or none that worked for ten minutes. One clear picture for both.
+            // Nobody uses Claude: no session, or none that worked for ten minutes, and the limit stands still. One clear picture for both.
             o.frame = ClawdFrame()
             o.frame.dig = Mascot.burrowDig; o.frame.eyes = "closed"
             o.lift = 0

@@ -14,7 +14,7 @@ Click the menu bar item and a card drops down.
 </p>
 
 - **Menu bar label** — two mini bars, `5h` and `W`, in the colour of their level. In Settings you can switch to bars with numbers, or numbers only.
-- **Clawd in the menu bar** — beside the bars, in your skin. He types while Claude works and waits and jumps like in the panel. When no session is open, or none has worked or waited for you for ten minutes, he sleeps in the sand with z's over his head. In Settings → Menu bar: show or hide him, a bigger size, and animation Still, Calm (types in short bursts) or Lively (types all the time). Reduce motion keeps him still.
+- **Clawd in the menu bar** — beside the bars, in your skin. He types while Claude works and waits and jumps like in the panel. When no session is open, or none has worked or waited for you for ten minutes, he sleeps in the sand with z's over his head, unless the 5-hour percentage went up in the last ten minutes (you are probably on claude.ai). In Settings → Menu bar: show or hide him, a bigger size, and animation Still, Calm (types in short bursts) or Lively (types all the time). Reduce motion keeps him still.
 - **Big number** — the current session (the 5-hour window), straight from the server. The bar goes green → yellow → red at levels you choose (default 60% and 85%). Under it, *resets in 2h 51m*.
 - **Hearts** — Clawd's health: how much of the session limit is left. Each half heart is about 16.7%.
 - **WEEK** and **FABLE · WEEK** — the weekly limit and the separate weekly Fable limit, each with the time to reset. The Fable row appears only when your plan has one and `/usage` reports it.

@@ -6,7 +6,7 @@ Each release is a git tag (`vX.Y.Z`) with a GitHub Release; its notes are the en
 
 ## [Unreleased]
 ### Added
-- Clawd sleeps in the menu bar when nobody uses Claude: dug into the sand, eyes closed, z's over his head. He nods off when no Claude Code session is open, or when none has worked or waited for you for ten minutes, and wakes with the next one.
+- Clawd sleeps in the menu bar when nobody uses Claude: dug into the sand, eyes closed, z's over his head. He nods off when no Claude Code session is open, or when none has worked or waited for you for ten minutes, and wakes with the next one. While the 5-hour percentage goes up he stays awake too: you are probably on claude.ai.
 
 ## [1.3.0] - 2026-12-25
 ### Added
